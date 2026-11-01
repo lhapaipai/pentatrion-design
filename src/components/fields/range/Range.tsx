@@ -72,7 +72,8 @@ export function Range({
   const nbOfTicks = 1 + Math.floor(range / (valuesByTick ?? step));
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
-    setTempValue(e.target.valueAsNumber);
+    const next = e.target.valueAsNumber;
+    setTempValue(next === controlledValue ? undefined : next);
     onChange?.(e);
   };
 
