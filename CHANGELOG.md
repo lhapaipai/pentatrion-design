@@ -1,3 +1,9 @@
+## 1.4.0
+
+### Minor Changes
+
+- 8beca5a: DateField: value is now a wall-clock string (no time zone) instead of a Date, add dateTimeLocalSchema and formatDateTimeLocal
+
 ## 1.3.16
 
 ### Patch Changes
