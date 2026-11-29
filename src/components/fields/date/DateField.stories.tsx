@@ -10,6 +10,7 @@ import {
 } from "@conform-to/react/future";
 import { coerceFormValue } from "@conform-to/zod/v4/future";
 import { DateField } from "./DateField";
+import { dateTimeLocalSchema, formatDateTimeLocal } from "./dateTimeLocal";
 import { Button } from "../../button";
 import { Meta } from "@storybook/react-vite";
 
@@ -23,12 +24,12 @@ const onChangeAction = action("onChange");
 
 const formSchema = coerceFormValue(
   z.object({
-    birthday: z.date(),
+    startDate: dateTimeLocalSchema,
   }),
 );
 
 const defaultValue = {
-  birthday: new Date("2002-02-28T13:00:00Z"),
+  startDate: formatDateTimeLocal(new Date("2002-02-28T13:00:00Z"), "Europe/Paris"),
 };
 
 const Playbook = () => {
@@ -38,25 +39,17 @@ const Playbook = () => {
       event.preventDefault();
       onChangeAction(ctx.value);
     },
-    serialize(value, context) {
-      if (context.name === "birthday") {
-        return value instanceof Date ? value.toISOString() : value?.toString();
-      }
-    },
   });
 
-  const dirty = useFormData(
-    form.id,
-    (formData) => isDirty(formData, { defaultValue, serialize: form.context.serialize }) ?? false,
-  );
+  const dirty = useFormData(form.id, (formData) => isDirty(formData, { defaultValue }) ?? false);
   const value = useFormData(form.id, (formData) =>
-    getFieldValue(formData, fields.birthday.name, { type: "string" }),
+    getFieldValue(formData, fields.startDate.name, { type: "string" }),
   );
   return (
     <>
       <FormProvider context={form.context}>
         <form {...form.props} method="post">
-          <DateField label="Birthday" name={fields.birthday.name} />
+          <DateField label="Start date" name={fields.startDate.name} />
 
           <Button>Valider</Button>
         </form>
