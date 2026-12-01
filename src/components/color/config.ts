@@ -6,15 +6,20 @@ export type ColorName = (typeof colorNames)[number];
 export const namedColorSchema = z.object({
   type: z.literal("named"),
   name: z.enum(colorNames),
-  variant: z.number(), // -100, 100
+  variant: z.number().check(z.int(), z.gte(-100), z.lte(100)),
 });
 export type NamedColor = z.infer<typeof namedColorSchema>;
 
 export const defaultNamedColor: NamedColor = { name: "gray", variant: -100, type: "named" };
 
+// formats lus par isGrayScale : #rgb, #rgba, #rrggbb, #rrggbbaa
+export const hexColorSchema = z
+  .string()
+  .check(z.regex(/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i));
+
 export const rawColorSchema = z.object({
   type: z.literal("raw"),
-  hex: z.string(),
+  hex: hexColorSchema,
 });
 export type RawColor = z.infer<typeof rawColorSchema>;
 
@@ -24,9 +29,9 @@ export type Color = z.infer<typeof colorSchema>;
 export type ColorInput = z.input<typeof colorSchema>;
 
 export const brandPaletteSchema = z.object({
-  primary: z.string(),
-  secondary: z._default(z.nullable(z.string()), null),
-  tertiary: z._default(z.nullable(z.string()), null),
-  gray: z.string(),
+  primary: hexColorSchema,
+  secondary: z._default(z.nullable(hexColorSchema), null),
+  tertiary: z._default(z.nullable(hexColorSchema), null),
+  gray: hexColorSchema,
 });
 export type BrandPalette = z.infer<typeof brandPaletteSchema>;
