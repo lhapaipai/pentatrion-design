@@ -1,3 +1,21 @@
+## 1.4.0
+
+### Minor Changes
+
+- 8beca5a: DateField: value is now a wall-clock string (no time zone) instead of a Date, add dateTimeLocalSchema and formatDateTimeLocal
+
+## 1.3.16
+
+### Patch Changes
+
+- 4de0148: added textChromacity
+
+## 1.3.15
+
+### Patch Changes
+
+- 3da0ad7: radios, radiosField : add description prop
+
 ## 1.3.14
 
 ### Patch Changes
