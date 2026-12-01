@@ -1,3 +1,9 @@
+## 1.4.1
+
+### Patch Changes
+
+- f27f4e7: enhance color zod schemas
+
 ## 1.4.0
 
 ### Minor Changes
