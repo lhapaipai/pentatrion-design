@@ -39,7 +39,7 @@ function Divider() {
 
 const buttonBaseProps: (
   label: string | undefined,
-  selected: boolean,
+  selected: boolean | undefined,
   isFocusable: boolean,
 ) => ButtonProps = (label, selected, isFocusable) => ({
   "aria-label": label,
@@ -196,14 +196,14 @@ export function ToolbarPlugin({
         )}
       </button>
       <Button
-        {...buttonBaseProps(translate?.("wysiwyg.button.undo"), false, isFocusable)}
+        {...buttonBaseProps(translate?.("wysiwyg.button.undo"), undefined, isFocusable)}
         disabled={!toolbarState.canUndo}
         onClick={() => void editor.dispatchCommand(UNDO_COMMAND, undefined)}
       >
         <i className="fe-ccw"></i>
       </Button>
       <Button
-        {...buttonBaseProps(translate?.("wysiwyg.button.redo"), false, isFocusable)}
+        {...buttonBaseProps(translate?.("wysiwyg.button.redo"), undefined, isFocusable)}
         disabled={!toolbarState.canRedo}
         onClick={() => void editor.dispatchCommand(REDO_COMMAND, undefined)}
       >
@@ -270,11 +270,7 @@ export function ToolbarPlugin({
       </Button>
       {extendedToolbar && (
         <Button
-          {...buttonBaseProps(
-            translate?.("wysiwyg.button.horizontalRule"),
-            toolbarState.isLink,
-            isFocusable,
-          )}
+          {...buttonBaseProps(translate?.("wysiwyg.button.horizontalRule"), undefined, isFocusable)}
           onClick={() => void editor.dispatchCommand(INSERT_HORIZONTAL_RULE_COMMAND, undefined)}
         >
           <i className="fe-horizontal-rule"></i>

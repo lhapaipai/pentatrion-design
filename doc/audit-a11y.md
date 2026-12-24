@@ -140,7 +140,7 @@ Une `option` doit être enfant direct d'un `listbox`, et un `menuitem` d'un `men
 **Pragmatique**
 - `selected?: boolean` **sans valeur par défaut**.
 - Émettre `aria-pressed={selected}`, omis si `undefined`. Sinon chaque bouton deviendrait un « bouton bascule ».
-- Ajouter `&[aria-pressed="true"]` au `@custom-variant current` (`variants.css:12`), à côté de `[aria-checked="true"]`. Aucun impact visuel.
+- Ajouter `&[aria-pressed="true"]` au `@custom-variant current` (`variants.css:12`), à côté de `[aria-checked="true"]`. Seul impact visuel : un `Button` qui posait déjà `aria-pressed` lui-même prend le fond sélectionné (`FollowButton` de melodineo, accepté).
 
 **Complète**, pour ButtonGroup en choix exclusif (cas de la story) :
 - `ButtonGroup` en `role="radiogroup"` avec `aria-label` ;
@@ -155,7 +155,7 @@ Une `option` doit être enfant direct d'un `listbox`, et un `menuitem` d'un `men
 
 **Correctif**
 - Supprimer `role="button"`.
-- N'émettre `tabIndex` que si `!focusable` : `tabIndex={focusable ? undefined : -1}`.
+- `tabIndex={0}` conservé : redondant mais sans danger sur `<button>` et `<a href>`, alors que Safari pourrait traiter différemment le focus d'un bouton sans `tabindex` explicite (non vérifié).
 
 #### P2.c — État `loading`
 
@@ -741,7 +741,7 @@ Simple `createPortal` dans `body`. Rien à signaler, tant qu'il est utilisé ave
 
 **Alternative** : pas d'`aria-pressed`, et un libellé qui change (« Afficher » / « Masquer le mot de passe »). Ne pas cumuler les deux.
 
-Dépend de P2.a : tant que `Button` injecte `aria-checked`, `aria-checked="false"` et `aria-pressed` coexistent.
+P2.a est corrigé : `Button` n'injecte plus `aria-checked`, `aria-pressed` peut être posé seul.
 
 #### PWD-2 — Pas d'`autocomplete` · majeur · 1.3.5, 3.3.8
 
@@ -1678,7 +1678,7 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 ### Étape 1 — Primitives à fort effet de levier (petits changements)
 
 - [x] P1 — `<Dialog role="presentation">` (synonyme de `none`) dans Select, SelectLegacy, Autocomplete, ContextMenu, DropdownMenu, Popover, Tooltip (couvre aussi SEL-3, SLG-4, AC-6, CTX-2, POP-3, TT-3)
-- [ ] P2.a / P2.b — `Button` : `aria-pressed` optionnel, suppression de `role="button"`, variant `current` étendu
+- [x] P2.a / P2.b — `Button` : `aria-pressed` optionnel, suppression de `role="button"`, variant `current` étendu (version pragmatique, `tabIndex` inchangé)
 - [ ] HRB-1 à HRB-3 — `HrefButton` : rôle, `aria-checked`, lien désactivé
 - [ ] P6 — `@custom-variant dark`
 - [ ] P7 — refs des déclencheurs `asChild`
@@ -1711,7 +1711,8 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 - [x] SLG-2 — `aria-selected` des options de SelectLegacy
 - [ ] SLG-3, SLG-5, SLG-6 — SelectLegacy
 - [ ] COL-1 à COL-7 — couleurs
-- [ ] WYS-3 à WYS-14 — wysiwyg
+- [x] WYS-7 — `aria-pressed` sur les boutons bascule de la barre d'outils
+- [ ] WYS-3 à WYS-6, WYS-8 à WYS-14 — wysiwyg
 
 ### Étape 4 — Overlays et composants
 

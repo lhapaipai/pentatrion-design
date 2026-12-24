@@ -54,7 +54,6 @@ export const Basic: Story = {
     children: "My button",
     loading: undefined,
     disabled: false,
-    selected: false,
     withRipple: false,
   },
 };

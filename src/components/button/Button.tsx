@@ -75,6 +75,7 @@ export const buttonVariants = cva(
         /**
          * src/tailwind/plugin.ts
          *   addVariant("current", [
+         *    `&[aria-pressed="true"]`,
          *    `&[aria-checked="true"]`,
          *    `&[aria-current="page"]`,
          *    `&:has(:checked)`
@@ -110,7 +111,7 @@ export function Button({
   className,
   disabled = false,
   children,
-  selected = false,
+  selected,
   icon = false,
   asChild = false,
   width = "fit",
@@ -137,7 +138,6 @@ export function Button({
   return (
     <Comp
       tabIndex={focusable ? 0 : -1}
-      role="button"
       ref={inputRef}
       className={clsx(
         buttonVariants({
@@ -150,7 +150,7 @@ export function Button({
       )}
       data-color={color}
       data-variant={variant}
-      aria-checked={selected}
+      aria-pressed={selected}
       suppressHydrationWarning
       aria-busy={loading}
       {...(disabled || loading ? { disabled: true } : {})}
