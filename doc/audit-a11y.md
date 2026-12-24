@@ -1696,7 +1696,7 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 - [x] P7 — refs des déclencheurs `asChild` (ModalTrigger, PopoverTrigger, TooltipTrigger) et de `MenuItemWithChildren` (couvre aussi NST-1)
 - [x] DDM-1 — `useRole(context, { role: "menu" })`
 - [x] DDM-2 — suppression d'`aria-selected` sur `DropdownMenuItem`
-- [ ] DDM-1 (suite) — contenu mixte dans un `role="menu"` : solution à choisir (voir « Point d'attention » de DDM-1)
+- [x] DDM-1 (suite) — contenu mixte dans un `role="menu"` : pas de nouvelle API. Règle retenue : un menu ne contient que des items, le texte décoratif est en `aria-hidden` (story `Advanced`, `DropdownUserAccount` de melodineo)
 
 ### Étape 2 — Bloquants
 

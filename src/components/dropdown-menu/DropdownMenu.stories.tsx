@@ -1,6 +1,5 @@
 import { Placement } from "@floating-ui/react-dom";
 import { Meta } from "@storybook/react-vite";
-import { Option, SelectLegacy } from "../select-legacy";
 import { Button } from "../button";
 import { DropdownMenu } from "./DropdownMenu";
 import { DropdownMenuItem } from "./DropdownMenuItem";
@@ -21,17 +20,6 @@ export const Basic = () => (
   </DropdownMenu>
 );
 
-const themeOptions: Option[] = [
-  {
-    label: "Light",
-    value: "light",
-  },
-  {
-    label: "Dark",
-    value: "dark",
-  },
-];
-
 export const Advanced = ({ placement }: { placement?: Placement }) => (
   <DropdownMenu
     placement={placement}
@@ -42,7 +30,7 @@ export const Advanced = ({ placement }: { placement?: Placement }) => (
     }
     className="min-w-64"
   >
-    <div className="p-2 text-body-sm">
+    <div className="p-2 text-body-sm" aria-hidden="true">
       <div className="font-semibold">lhapaipai</div>
       <div className="text-gray-5">info@domain.com</div>
     </div>
@@ -56,10 +44,6 @@ export const Advanced = ({ placement }: { placement?: Placement }) => (
       <span>Info</span>
       <i className="fe-info"></i>
     </DropdownMenuItem>
-    <span className="flex items-center justify-between p-2">
-      <span>Thème</span>
-      <SelectLegacy variant="ghost" defaultValue="light" options={themeOptions} />
-    </span>
     <div className="my-2 h-0.5 bg-gray-1"></div>
     <DropdownMenuItem className="flex justify-between">
       <span>Sign out</span>
