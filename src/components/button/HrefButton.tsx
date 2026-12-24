@@ -35,18 +35,17 @@ export function HrefButton({
 
   return (
     <a
-      role="button"
-      href={href}
+      role={disabled ? "link" : undefined}
+      href={disabled ? undefined : href}
       ref={anchorRef}
       className={clsx(
         buttonVariants({ variant, size, width, icon: size === "custom" ? "custom" : icon }),
         className,
-        selected && "active",
       )}
       data-color={color}
       data-variant={variant}
-      aria-checked={selected}
-      aria-disabled={disabled}
+      aria-current={selected ? "page" : undefined}
+      aria-disabled={disabled || undefined}
       {...props}
     >
       {!disabled && withRipple && ripples}

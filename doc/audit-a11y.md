@@ -1171,8 +1171,8 @@ function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
 | ID | Sév. | Où | Problème | Correctif |
 |---|---|---|---|---|
 | HRB-1 | majeur, 4.1.2 | `HrefButton.tsx:38` | `role="button"` sur `<a href>` : annoncé « bouton », mais Espace ne l'active pas, et il disparaît des listes de liens. | Supprimer `role="button"`. |
-| HRB-2 | majeur | `HrefButton.tsx:48` | `aria-checked` (comme P2.a). Pour un lien, l'attribut pertinent est `aria-current="page"`, que le variant `current` gère déjà. | Supprimer `aria-checked`. |
-| HRB-3 | majeur, 4.1.2 | `HrefButton.tsx:39, 49` | Désactivé, le lien garde son `href` : il reste focusable et la navigation fonctionne. | `href={disabled ? undefined : href}` + `aria-disabled`. Un `<a>` sans `href` n'est pas focusable. |
+| HRB-2 | majeur | `HrefButton.tsx:48` | `aria-checked` (comme P2.a). Pour un lien, l'attribut pertinent est `aria-current="page"`, que le variant `current` gère déjà. | `aria-current={selected ? "page" : undefined}` à la place d'`aria-checked` : le supprimer seul ferait perdre à `selected` son fond, qui passe par le variant `current`. |
+| HRB-3 | majeur, 4.1.2 | `HrefButton.tsx:39, 49` | Désactivé, le lien garde son `href` : il reste focusable et la navigation fonctionne. | `href={disabled ? undefined : href}` + `aria-disabled` + `role="link"` quand il est désactivé. Un `<a>` sans `href` n'est pas focusable, mais il perd aussi son rôle de lien. |
 | HRB-4 | mineur (bonne pratique G201) | `HrefButton`, `href/index.ts` | L'ouverture dans un nouvel onglet n'est pas signalée. | Si `target === "_blank"` : `<span className="sr-only">{t?.("link.newTab") ?? "(nouvel onglet)"}</span>`. |
 | BTG-1 | mineur, 1.3.1 | `ButtonGroup.tsx:28` | `div` sans sémantique ; `...rest` n'est pas propagé. | `role="group"`, et accepter `aria-label`. Pour un choix exclusif, voir P2.a (complète). |
 
@@ -1679,7 +1679,7 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 
 - [x] P1 — `<Dialog role="presentation">` (synonyme de `none`) dans Select, SelectLegacy, Autocomplete, ContextMenu, DropdownMenu, Popover, Tooltip (couvre aussi SEL-3, SLG-4, AC-6, CTX-2, POP-3, TT-3)
 - [x] P2.a / P2.b — `Button` : `aria-pressed` optionnel, suppression de `role="button"`, variant `current` étendu (version pragmatique, `tabIndex` inchangé)
-- [ ] HRB-1 à HRB-3 — `HrefButton` : rôle, `aria-checked`, lien désactivé
+- [x] HRB-1 à HRB-3 — `HrefButton` : rôle, `aria-current` à la place d'`aria-checked`, lien désactivé
 - [ ] P6 — `@custom-variant dark`
 - [ ] P7 — refs des déclencheurs `asChild`
 - [x] DDM-1 — `useRole(context, { role: "menu" })`
