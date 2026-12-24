@@ -138,12 +138,12 @@ export const Full = () => {
       <div className="actions flex gap-2">
         <Button variant="text" color="gray" size="large" className="min-w-0 flex-1">
           <span className="flex-center w-full">
-            <i className="fe-isochrone text-body-xl"></i>
+            <i className="fe-isochrone text-body-xl" aria-hidden="true"></i>
           </span>
         </Button>
         <Button variant="text" color="gray" size="large" className="min-w-0 flex-1">
           <span className="flex-center w-full">
-            <i className="fe-route text-body-xl"></i>
+            <i className="fe-route text-body-xl" aria-hidden="true"></i>
           </span>
         </Button>
         <Button variant="text" color="gray" size="large" className="min-w-0 flex-1">
@@ -154,13 +154,13 @@ export const Full = () => {
       <div className="actions flex gap-2">
         <Button variant="text" color="gray" size="large" className="min-w-0 flex-1">
           <span className="flex-center w-full">
-            <i className="fe-stopwatch"></i>
+            <i className="fe-stopwatch" aria-hidden="true"></i>
             isochrone
           </span>
         </Button>
         <Button variant="text" color="gray" size="large" className="min-w-0 flex-1">
           <span className="flex-center w-full">
-            <i className="fe-ruler"></i>
+            <i className="fe-ruler" aria-hidden="true"></i>
             isodistance
           </span>
         </Button>
@@ -174,7 +174,7 @@ export const Full = () => {
           >
             <span className="marker">
               <span className="ovale"></span>
-              <i className="fe-plus"></i>
+              <i className="fe-plus" aria-hidden="true"></i>
             </span>
             <span className="target"></span>
           </span>
@@ -182,7 +182,7 @@ export const Full = () => {
         </Button>
 
         <Button icon variant="text" color="gray">
-          <i className="fe-sliders"></i>
+          <i className="fe-sliders" aria-hidden="true"></i>
         </Button>
       </div>
 

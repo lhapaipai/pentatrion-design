@@ -34,9 +34,18 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
       placement="bottom-start"
       listClassName="flex flex-col gap-1"
       trigger={
-        <Button type="button" variant="text" icon color="gray" tabIndex={isFocusable ? 0 : -1}>
-          <i className={icons[blockType]}></i>
-          <i className="fe-angle-down -ml-4"></i>
+        <Button
+          type="button"
+          aria-label={translate?.("wysiwyg.button.blockFormat", {
+            format: translate(`wysiwyg.formats.${blockType}`),
+          })}
+          variant="text"
+          icon
+          color="gray"
+          tabIndex={isFocusable ? 0 : -1}
+        >
+          <i className={icons[blockType]} aria-hidden="true"></i>
+          <i className="fe-angle-down -ml-4" aria-hidden="true"></i>
         </Button>
       }
     >
@@ -45,7 +54,7 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
         className={clsx(blockType === "paragraph" && "bg-gray-2!", "gap-2")}
         onClick={() => formatParagraph(editor)}
       >
-        <i className={icons.paragraph}></i>
+        <i className={icons.paragraph} aria-hidden="true"></i>
         {translate?.("wysiwyg.formats.paragraph")}
       </DropdownMenuItem>
       <DropdownMenuItem
@@ -53,7 +62,7 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
         className={clsx(blockType === "h1" && "bg-gray-2!", "gap-2")}
         onClick={() => formatHeading(editor, blockType, "h1")}
       >
-        <i className={icons.h1}></i>
+        <i className={icons.h1} aria-hidden="true"></i>
         {translate?.("wysiwyg.formats.h1")}
       </DropdownMenuItem>
       <DropdownMenuItem
@@ -61,7 +70,7 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
         className={clsx(blockType === "h2" && "bg-gray-2!", "gap-2")}
         onClick={() => formatHeading(editor, blockType, "h2")}
       >
-        <i className={icons.h2}></i>
+        <i className={icons.h2} aria-hidden="true"></i>
         {translate?.("wysiwyg.formats.h2")}
       </DropdownMenuItem>
       <DropdownMenuItem
@@ -69,7 +78,7 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
         className={clsx(blockType === "h3" && "bg-gray-2!", "gap-2")}
         onClick={() => formatHeading(editor, blockType, "h3")}
       >
-        <i className={icons.h3}></i>
+        <i className={icons.h3} aria-hidden="true"></i>
         {translate?.("wysiwyg.formats.h3")}
       </DropdownMenuItem>
       <DropdownMenuItem
@@ -77,7 +86,7 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
         className={clsx(blockType === "bullet" && "bg-gray-2!", "gap-2")}
         onClick={() => formatBulletList(editor, blockType)}
       >
-        <i className={icons.bullet}></i>
+        <i className={icons.bullet} aria-hidden="true"></i>
         {translate?.("wysiwyg.formats.bullet")}
       </DropdownMenuItem>
       {/* <DropdownMenuItem
@@ -92,7 +101,7 @@ export function BlockFormatDropdown({ blockType, editor, isFocusable = true }: P
         className={clsx(blockType === "quote" && "bg-gray-2!", "gap-2")}
         onClick={() => formatQuote(editor, blockType)}
       >
-        <i className={icons.quote}></i>
+        <i className={icons.quote} aria-hidden="true"></i>
         {translate?.("wysiwyg.formats.quote")}
       </DropdownMenuItem>
     </DropdownMenu>

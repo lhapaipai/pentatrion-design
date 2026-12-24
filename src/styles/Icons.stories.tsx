@@ -60,7 +60,7 @@ export const Icons = () => {
             key={glyph.uid}
           >
             <div>
-              <i className={`fe-${glyph.css} text-5xl`}></i>
+              <i className={`fe-${glyph.css} text-5xl`} aria-hidden="true"></i>
             </div>
             <pre className="text-body-xs">{`.fe-${glyph.css}`}</pre>
           </div>

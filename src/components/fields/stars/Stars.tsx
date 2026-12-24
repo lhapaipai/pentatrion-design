@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { ChangeEvent, ComponentPropsWithRef, RefObject, useRef, useState } from "react";
 import { Button } from "../../button";
+import { useTranslate } from "../../i18n";
 import { useMergeRefs } from "../../../hooks";
 
 export interface StarsProps extends Omit<
@@ -26,6 +27,7 @@ export function Stars({
   ref,
   ...rest
 }: StarsProps) {
+  const translate = useTranslate();
   const isControlled = typeof controlledValue !== "undefined";
 
   const [unControlledValue, setUnControlledValue] = useState(defaultValue);
@@ -106,13 +108,20 @@ export function Stars({
                     : "fe-star text-yellow-4"
                   : "fe-star-empty text-gray-2",
               )}
+              aria-hidden="true"
             />
           );
         })}
       </span>
       {!required && rangeValue !== null && (
-        <Button icon size="small" onClick={handleReset} variant="text">
-          <i className="fe-cancel"></i>
+        <Button
+          icon
+          aria-label={translate?.("button.erase")}
+          size="small"
+          onClick={handleReset}
+          variant="text"
+        >
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
       )}
       {/* {rangeValue === null ? "null" : (rangeValue ?? "undefined")} */}

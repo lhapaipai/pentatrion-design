@@ -44,7 +44,7 @@ export const Basic = () => {
         <Dialog placement="top" color="orange" style={{ width: 300 }}>
           <div className="float-right p-1">
             <Button icon variant="text" color="gray">
-              <i className="fe-cancel"></i>
+              <i className="fe-cancel" aria-hidden="true"></i>
             </Button>
           </div>
 
@@ -57,7 +57,7 @@ export const Basic = () => {
         <Dialog placement="top" color="blue" style={{ width: 300 }}>
           <div className="float-right p-1">
             <Button icon variant="text" color="gray">
-              <i className="fe-cancel"></i>
+              <i className="fe-cancel" aria-hidden="true"></i>
             </Button>
           </div>
           <header className="flex items-center px-2 pt-2">
@@ -72,7 +72,7 @@ export const Basic = () => {
         <Dialog placement="top" color="yellow" style={{ width: 300 }}>
           <div className="float-right p-1">
             <Button icon variant="text" color="gray">
-              <i className="fe-cancel"></i>
+              <i className="fe-cancel" aria-hidden="true"></i>
             </Button>
           </div>
           <header className="flex items-center px-2 pt-2">
@@ -123,11 +123,11 @@ export const Options = () => {
       <div>
         <Dialog placement="bottom" style={{ width: 300 }}>
           <div data-presentation="compact" className="option">
-            <i className="fe-star mr-2"></i>
+            <i className="fe-star mr-2" aria-hidden="true"></i>
             <span>Default state 1</span>
           </div>
           <div data-presentation="compact" className="option">
-            <i className="fe-marker mr-2"></i>
+            <i className="fe-marker mr-2" aria-hidden="true"></i>
             <span>State 2</span>
           </div>
         </Dialog>
@@ -140,7 +140,7 @@ export const Options = () => {
             <span>Itinéraire depuis ce point</span>
           </div>
           <div data-presentation="compact" className="option text-gray-6">
-            <i className="fe-point-inter mr-2"></i>
+            <i className="fe-point-inter mr-2" aria-hidden="true"></i>
             <span>Ajouter un point</span>
           </div>
           <div data-presentation="compact" className="option">
@@ -148,7 +148,7 @@ export const Options = () => {
             <span>Itinéraire vers ce point</span>
           </div>
           <div data-presentation="compact" className="option">
-            <i className="fe-plus mr-2"></i>
+            <i className="fe-plus mr-2" aria-hidden="true"></i>
             <span>Prolonger l'itinéraire jusqu'ici</span>
           </div>
         </Dialog>
@@ -161,7 +161,7 @@ export const Options = () => {
             <span>Itinéraire depuis ce point</span>
           </div>
           <div data-presentation="compact" className="option text-gray-6">
-            <i className="fe-point-inter mr-2"></i>
+            <i className="fe-point-inter mr-2" aria-hidden="true"></i>
             <span className="text-body-sm">point intermédiaire</span>
           </div>
           <div data-presentation="compact" className="option">
@@ -169,7 +169,7 @@ export const Options = () => {
             <span>Déplacer ce point</span>
           </div>
           <div data-presentation="compact" className="option text-gray-6">
-            <i className="fe-point-inter mr-2"></i>
+            <i className="fe-point-inter mr-2" aria-hidden="true"></i>
             <span className="text-body-sm">point intermédiaire</span>
           </div>
           <div data-presentation="compact" className="option">
@@ -177,7 +177,7 @@ export const Options = () => {
             <span>Déplacer ce point</span>
           </div>
           <div data-presentation="compact" className="option text-gray-6">
-            <i className="fe-point-inter mr-2"></i>
+            <i className="fe-point-inter mr-2" aria-hidden="true"></i>
             <span className="text-body-sm">point intermédiaire</span>
           </div>
           <div data-presentation="compact" className="option">
@@ -185,7 +185,7 @@ export const Options = () => {
             <span>Itinéraire vers ce point</span>
           </div>
           <div data-presentation="compact" className="option">
-            <i className="fe-plus mr-2"></i>
+            <i className="fe-plus mr-2" aria-hidden="true"></i>
             <span>Prolonger l'itinéraire jusqu'ici</span>
           </div>
         </Dialog>
@@ -199,7 +199,7 @@ export const Options = () => {
               <span>Itinéraire depuis ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -207,7 +207,7 @@ export const Options = () => {
               <span>Déplacer ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -215,7 +215,7 @@ export const Options = () => {
               <span>Déplacer ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -223,7 +223,7 @@ export const Options = () => {
               <span>Itinéraire vers ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -231,7 +231,7 @@ export const Options = () => {
               <span>Itinéraire vers ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -239,7 +239,7 @@ export const Options = () => {
               <span>Itinéraire vers ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -247,7 +247,7 @@ export const Options = () => {
               <span>Itinéraire vers ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -255,7 +255,7 @@ export const Options = () => {
               <span>Itinéraire vers ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -263,7 +263,7 @@ export const Options = () => {
               <span>Itinéraire vers ce point</span>
             </div>
             <div className="option text-gray-6">
-              <i className="fe-point-inter mr-2"></i>
+              <i className="fe-point-inter mr-2" aria-hidden="true"></i>
               <span className="text-body-sm">point intermédiaire</span>
             </div>
             <div className="option">
@@ -272,7 +272,7 @@ export const Options = () => {
             </div>
           </div>
           <div data-presentation="compact" className="option">
-            <i className="fe-plus"></i>
+            <i className="fe-plus" aria-hidden="true"></i>
             <span>Prolonger l'itinéraire jusqu'ici</span>
           </div>
         </Dialog>

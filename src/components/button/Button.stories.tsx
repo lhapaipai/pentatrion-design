@@ -128,23 +128,23 @@ export const Context = () => {
       <h3 className="sb-h3">Icons</h3>
       <div className="mb-4 flex items-center gap-4">
         <Button icon variant="contained" color="gray">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="outlined" color="gray">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="text" color="gray">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="ghost" color="gray">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button variant="contained" color="gray" icon>
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
           <span>Cancel</span>
         </Button>
         <Button icon color="gray" loading={true}>
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon color="gray" disabled={true}>
           <Loader color="gray" />
@@ -152,23 +152,23 @@ export const Context = () => {
       </div>
       <div className="mb-4 flex items-center gap-4">
         <Button icon variant="contained">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="outlined">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="text">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="ghost">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button variant="contained" icon>
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
           <span>Cancel</span>
         </Button>
         <Button icon color="yellow" loading={true}>
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>{" "}
         <Button icon color="yellow" disabled={true}>
           <Loader color="yellow" />
@@ -176,13 +176,13 @@ export const Context = () => {
       </div>
       <div className="mb-4 flex items-center gap-4">
         <Button icon variant="contained" color="gray" size="small">
-          <i className="fe-cancel text-body-sm"></i>
+          <i className="fe-cancel text-body-sm" aria-hidden="true"></i>
         </Button>
         <Button icon variant="contained" color="gray" size="medium">
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
         <Button icon variant="contained" color="gray" size="large">
-          <i className="fe-cancel text-body-2xl"></i>
+          <i className="fe-cancel text-body-2xl" aria-hidden="true"></i>
         </Button>
         <Button
           icon
@@ -191,7 +191,7 @@ export const Context = () => {
           size="custom"
           className="h-(--h-button) justify-center rounded-full [--h-button:6rem]"
         >
-          <i className="fe-cancel text-body-3xl"></i>
+          <i className="fe-cancel text-body-3xl" aria-hidden="true"></i>
         </Button>
       </div>
       <h3 className="sb-h3">Custom</h3>

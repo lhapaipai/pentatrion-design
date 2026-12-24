@@ -34,7 +34,7 @@ const userProfileOptions = [
         className="border-gray-1 bg-gray-0/40 flex-center inline-flex h-28 flex-col gap-2 rounded-sm border p-2"
       >
         <span className="border-gray-0 flex-center bg-gray-1 aspect-square w-16 border shadow-lg">
-          <i className="fe-music text-body-2xl"></i>
+          <i className="fe-music text-body-2xl" aria-hidden="true"></i>
         </span>
       </span>
     ),
@@ -48,7 +48,7 @@ const userProfileOptions = [
         className="border-gray-1 bg-gray-0/40 flex-center inline-flex h-28 flex-col gap-2 rounded-sm border p-2"
       >
         <span className="border-gray-0 flex-center bg-gray-1 aspect-square w-16 border shadow-lg">
-          <i className="fe-headphones text-body-2xl"></i>
+          <i className="fe-headphones text-body-2xl" aria-hidden="true"></i>
         </span>
       </span>
     ),

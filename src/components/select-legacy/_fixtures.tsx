@@ -70,7 +70,7 @@ export function SelectOptionComponent({ icon, label }: StarOption) {
         onClick: () => handleSelect(index),
       })}
     >
-      <i className={icon}></i> {label}
+      <i className={icon} aria-hidden="true"></i> {label}
     </button>
   );
 }
@@ -82,7 +82,7 @@ export type StarOption = Option & {
 export function SelectSelectionComponent({ label, icon }: SelectSelectionProps<StarOption>) {
   return label ? (
     <span>
-      <i className={icon}></i>
+      <i className={icon} aria-hidden="true"></i>
     </span>
   ) : (
     <span>?</span>

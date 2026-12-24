@@ -3,6 +3,7 @@ import { useModalContext } from "./useModalContext";
 import clsx from "clsx";
 import { Button } from "../button/Button";
 import { Scroll } from "../scroll/Scroll";
+import { useTranslate } from "../i18n";
 
 interface ModalHeaderProps extends ComponentProps<"h2"> {
   closeButton?: boolean;
@@ -14,13 +15,20 @@ export function ModalHeader({
   ...props
 }: ModalHeaderProps) {
   const { setOpen } = useModalContext();
+  const translate = useTranslate();
 
   return (
     <>
       {closeButton && (
         <div className="float-right p-1">
-          <Button icon variant="text" color="gray" onClick={() => setOpen(false)}>
-            <i className="fe-cancel"></i>
+          <Button
+            icon
+            aria-label={translate?.("button.close")}
+            variant="text"
+            color="gray"
+            onClick={() => setOpen(false)}
+          >
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         </div>
       )}

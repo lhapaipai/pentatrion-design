@@ -1,5 +1,6 @@
 import { ComponentProps, RefObject, useCallback, useEffect } from "react";
 import clsx from "clsx";
+import { useTranslate } from "../i18n";
 
 interface Props extends ComponentProps<"div"> {
   name: string;
@@ -9,6 +10,7 @@ interface Props extends ComponentProps<"div"> {
 }
 
 export function ResizeArea({ name, position, initialValue, className, container, ...rest }: Props) {
+  const translate = useTranslate();
   useEffect(() => {
     const cssVarName = `--sidebar-${name}-${["top", "bottom"].includes(position) ? "height" : "width"}`;
     if (initialValue) {
@@ -78,7 +80,12 @@ export function ResizeArea({ name, position, initialValue, className, container,
 
   return (
     <div className={clsx(["p8n-resize-area", position, className])} {...rest}>
-      <button className="area-button" type="button" onPointerDown={handlePointerDown}></button>
+      <button
+        className="area-button"
+        type="button"
+        aria-label={translate?.("button.resize")}
+        onPointerDown={handlePointerDown}
+      ></button>
     </div>
   );
 }

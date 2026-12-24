@@ -123,7 +123,7 @@ export const Context = () => {
         {gallery.map((media, i) => (
           <MediaPreview media={media} key={i} fit="cover">
             <Button type="button" icon color="gray" size="large">
-              <i className="fe-trash text-body-xl"></i>
+              <i className="fe-trash text-body-xl" aria-hidden="true"></i>
             </Button>
           </MediaPreview>
         ))}
@@ -133,7 +133,7 @@ export const Context = () => {
         {gallery.map((media, i) => (
           <MediaPreview media={media} key={i} className="w-48" fit="contain">
             <Button type="button" icon color="gray" size="large">
-              <i className="fe-trash text-body-xl"></i>
+              <i className="fe-trash text-body-xl" aria-hidden="true"></i>
             </Button>
           </MediaPreview>
         ))}
@@ -145,7 +145,7 @@ export const Context = () => {
           .map((media, i) => (
             <MediaPreview media={media} key={i} className="w-48" fit="original">
               <Button type="button" icon color="gray" size="large">
-                <i className="fe-trash text-body-xl"></i>
+                <i className="fe-trash text-body-xl" aria-hidden="true"></i>
               </Button>
             </MediaPreview>
           ))}

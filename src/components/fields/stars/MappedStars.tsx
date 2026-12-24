@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { ChangeEvent, ComponentPropsWithRef, RefObject, useRef, useState } from "react";
 import { useMergeRefs } from "../../../hooks";
 import { Button } from "../../button";
+import { useTranslate } from "../../i18n";
 
 export type MappedStarOption = {
   value: string;
@@ -32,6 +33,7 @@ export function MappedStars({
   ref,
   ...rest
 }: MappedStarsProps) {
+  const translate = useTranslate();
   const isControlled = typeof controlledValue !== "undefined";
 
   const [unControlledValue, setUnControlledValue] = useState(defaultValue);
@@ -129,13 +131,20 @@ export function MappedStars({
                     : "fe-star text-yellow-4"
                   : "fe-star-empty text-gray-2",
               )}
+              aria-hidden="true"
             />
           );
         })}
       </span>
       {!required && rangeValue !== -1 && (
-        <Button icon size="small" onClick={handleReset} variant="text">
-          <i className="fe-cancel"></i>
+        <Button
+          icon
+          aria-label={translate?.("button.erase")}
+          size="small"
+          onClick={handleReset}
+          variant="text"
+        >
+          <i className="fe-cancel" aria-hidden="true"></i>
         </Button>
       )}
       {showLabel && currentValue !== -1 && (

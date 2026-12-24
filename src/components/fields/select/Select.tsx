@@ -21,6 +21,7 @@ import clsx from "clsx";
 import { sizeVariant } from "../text/Input";
 import { Dialog } from "../../dialog";
 import { Button } from "../../button";
+import { useFieldLabelId } from "../field/FieldLabelContext";
 
 interface SelectProps<V extends string | number = string> {
   id?: string;
@@ -43,6 +44,9 @@ interface SelectProps<V extends string | number = string> {
 
   onFocus?: () => void;
   onBlur?: () => void;
+
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
 }
 
 export function Select<V extends string | number = string>({
@@ -64,7 +68,10 @@ export function Select<V extends string | number = string>({
   onBlur,
   dialogClassName,
   ref,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
 }: SelectProps<V>) {
+  const fieldLabelId = useFieldLabelId();
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -155,6 +162,8 @@ export function Select<V extends string | number = string>({
     <>
       <div
         data-color={color}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby ?? (ariaLabel ? undefined : fieldLabelId)}
         aria-disabled={disabled}
         className={clsx(
           "p8n-input-text box-border flex cursor-pointer rounded-[calc(var(--h-input)/2)] -outline-offset-1",
@@ -170,7 +179,7 @@ export function Select<V extends string | number = string>({
         <span className="flex flex-1 items-center truncate px-2">
           {selectedOption ? (
             <>
-              {selectedOption.icon && <i className={selectedOption.icon}></i>}
+              {selectedOption.icon && <i className={selectedOption.icon} aria-hidden="true"></i>}
               {selectedOption.label}
             </>
           ) : (
@@ -187,7 +196,7 @@ export function Select<V extends string | number = string>({
           type="button"
           size="input"
         >
-          <i className={isOpen ? "fe-angle-up" : "fe-angle-down"}></i>
+          <i className={isOpen ? "fe-angle-up" : "fe-angle-down"} aria-hidden="true"></i>
         </Button>
       </div>
       {isOpen && (
@@ -236,7 +245,7 @@ export function Select<V extends string | number = string>({
                         },
                       })}
                     >
-                      {option.icon && <i className={option.icon}></i>}
+                      {option.icon && <i className={option.icon} aria-hidden="true"></i>}
                       {option.label}
                     </button>
                   );

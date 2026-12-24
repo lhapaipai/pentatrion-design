@@ -2,6 +2,7 @@ import { useControl, useField, type FieldName } from "@conform-to/react/future";
 import { Field, type FieldProps } from "../field/Field";
 import { isMediaImage, MediaPreview } from "../../media-preview";
 import { Button } from "../../button/Button";
+import { useTranslate } from "../../i18n";
 
 import { UploaderMock } from "./UploaderMock";
 import { Media } from "./types";
@@ -21,6 +22,7 @@ export function FileField({
   id: forcedId,
   ...rest
 }: Props) {
+  const translate = useTranslate();
   const field = useField(name);
   const id = forcedId ?? field.id;
 
@@ -70,11 +72,12 @@ export function FileField({
                 control.change(null);
               }}
               type="button"
+              aria-label={translate?.("button.delete")}
               icon
               color="gray"
               size="large"
             >
-              <i className="fe-trash text-body-xl"></i>
+              <i className="fe-trash text-body-xl" aria-hidden="true"></i>
             </Button>
           </MediaPreview>
         ) : (

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { Button } from "../button";
 import { Dialog } from "../dialog";
+import { useTranslate } from "../i18n";
 import { Loader } from "../loader";
 import { Message } from "../../types";
 
@@ -18,6 +19,8 @@ export function Snack({
   canClose = false,
   onRemove = () => {},
 }: SnackProps) {
+  const translate = useTranslate();
+
   useEffect(() => {
     if (expiration === -1) {
       return;
@@ -39,8 +42,14 @@ export function Snack({
         {withLoader && <Loader size="small" color="gray" />}
 
         {canClose && (
-          <Button icon variant="text" color="gray" onClick={onRemove}>
-            <i className="fe-cancel"></i>
+          <Button
+            icon
+            aria-label={translate?.("button.close")}
+            variant="text"
+            color="gray"
+            onClick={onRemove}
+          >
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         )}
       </div>

@@ -176,7 +176,7 @@ export const Context = () => {
             onClick: handleClick,
           })}
         >
-          <i className="fe-trash"></i>
+          <i className="fe-trash" aria-hidden="true"></i>
         </Button>
       </SimpleTooltip>
     </div>

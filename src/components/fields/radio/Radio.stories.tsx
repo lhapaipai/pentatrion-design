@@ -23,17 +23,17 @@ export const Basic = () => {
         <div className="grid-cols-repeat-fill-160 grid gap-x-2 lg:gap-x-4">
           <RadioWithLegend name="sport-flex" value="climbing" label="Climbing">
             <span data-radio="legend" className="text-body-4xl">
-              <i className="fe-raster"></i>
+              <i className="fe-raster" aria-hidden="true"></i>
             </span>
           </RadioWithLegend>
           <RadioWithLegend name="sport-flex" value="tennis" label="Tennis">
             <span data-radio="legend" className="block">
-              <i className="fe-raster"></i>
+              <i className="fe-raster" aria-hidden="true"></i>
             </span>
           </RadioWithLegend>
           <RadioWithLegend name="sport-flex" value="soccer" label="Soccer">
             <span data-radio="legend" className="block">
-              <i className="fe-raster"></i>
+              <i className="fe-raster" aria-hidden="true"></i>
             </span>
           </RadioWithLegend>
         </div>

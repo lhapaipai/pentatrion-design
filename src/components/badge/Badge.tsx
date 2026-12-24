@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { ThemeColor } from "../../types";
 import clsx from "clsx";
+import { useTranslate } from "../i18n";
 import { Tooltip } from "../tooltip/Tooltip";
 import { TooltipContent } from "../tooltip/TooltipContent";
 import { TooltipTrigger } from "../tooltip/TooltipTrigger";
@@ -24,6 +25,7 @@ export function Badge({
   url,
   color = "yellow",
 }: Props) {
+  const translate = useTranslate();
   const clickable = onClick !== undefined || url !== undefined;
   const badge = (
     <span
@@ -44,10 +46,11 @@ export function Badge({
       )}
       {onRemove && (
         <button
+          aria-label={translate?.("button.delete")}
           className="remove cursor-pointer rounded-r-full pr-1 pl-0.5 active:translate-y-px"
           onClick={onRemove}
         >
-          <i className="fe-cancel"></i>
+          <i className="fe-cancel" aria-hidden="true"></i>
         </button>
       )}
     </span>

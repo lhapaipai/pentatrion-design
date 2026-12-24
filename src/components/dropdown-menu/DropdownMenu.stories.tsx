@@ -37,17 +37,17 @@ export const Advanced = ({ placement }: { placement?: Placement }) => (
     <DropdownMenuItem onClick={() => console.log("Undo")}>Your profile</DropdownMenuItem>
     <DropdownMenuItem disabled className="flex justify-between">
       <span>Settings</span>
-      <i className="fe-settings"></i>
+      <i className="fe-settings" aria-hidden="true"></i>
     </DropdownMenuItem>
     <DropdownMenuItem>Customize</DropdownMenuItem>
     <DropdownMenuItem className="flex justify-between">
       <span>Info</span>
-      <i className="fe-info"></i>
+      <i className="fe-info" aria-hidden="true"></i>
     </DropdownMenuItem>
     <div className="my-2 h-0.5 bg-gray-1"></div>
     <DropdownMenuItem className="flex justify-between">
       <span>Sign out</span>
-      <i className="fe-logout"></i>
+      <i className="fe-logout" aria-hidden="true"></i>
     </DropdownMenuItem>
   </DropdownMenu>
 );

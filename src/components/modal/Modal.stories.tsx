@@ -132,7 +132,7 @@ export const WithTabs = () => {
       <ModalContent className="w-full max-w-[600px]">
         <Tabs tabs={tabs} value={id} onChange={setId} className="rounded-2xl">
           <Button icon variant="text" color="gray" onClick={() => setIsOpen(false)}>
-            <i className="fe-cancel"></i>
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         </Tabs>
       </ModalContent>

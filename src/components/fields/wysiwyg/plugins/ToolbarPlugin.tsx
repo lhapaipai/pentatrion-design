@@ -200,14 +200,14 @@ export function ToolbarPlugin({
         disabled={!toolbarState.canUndo}
         onClick={() => void editor.dispatchCommand(UNDO_COMMAND, undefined)}
       >
-        <i className="fe-ccw"></i>
+        <i className="fe-ccw" aria-hidden="true"></i>
       </Button>
       <Button
         {...buttonBaseProps(translate?.("wysiwyg.button.redo"), undefined, isFocusable)}
         disabled={!toolbarState.canRedo}
         onClick={() => void editor.dispatchCommand(REDO_COMMAND, undefined)}
       >
-        <i className="fe-cw"></i>
+        <i className="fe-cw" aria-hidden="true"></i>
       </Button>
       <Divider />
       {extendedToolbar && (
@@ -236,7 +236,7 @@ export function ToolbarPlugin({
         )}
         onClick={() => void editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}
       >
-        <i className="fe-bold"></i>
+        <i className="fe-bold" aria-hidden="true"></i>
       </Button>
       <Button
         {...buttonBaseProps(
@@ -246,7 +246,7 @@ export function ToolbarPlugin({
         )}
         onClick={() => void editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}
       >
-        <i className="fe-italic"></i>
+        <i className="fe-italic" aria-hidden="true"></i>
       </Button>
       <Button
         {...buttonBaseProps(
@@ -256,7 +256,7 @@ export function ToolbarPlugin({
         )}
         onClick={() => void editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline")}
       >
-        <i className="fe-underline"></i>
+        <i className="fe-underline" aria-hidden="true"></i>
       </Button>
       <Button
         {...buttonBaseProps(
@@ -266,14 +266,14 @@ export function ToolbarPlugin({
         )}
         onClick={insertLink}
       >
-        <i className="fe-link"></i>
+        <i className="fe-link" aria-hidden="true"></i>
       </Button>
       {extendedToolbar && (
         <Button
           {...buttonBaseProps(translate?.("wysiwyg.button.horizontalRule"), undefined, isFocusable)}
           onClick={() => void editor.dispatchCommand(INSERT_HORIZONTAL_RULE_COMMAND, undefined)}
         >
-          <i className="fe-horizontal-rule"></i>
+          <i className="fe-horizontal-rule" aria-hidden="true"></i>
         </Button>
       )}
     </div>

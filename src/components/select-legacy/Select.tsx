@@ -35,6 +35,7 @@ import clsx from "clsx";
 import { Input, sizeVariant } from "../fields/text/Input";
 import { Button } from "../button/Button";
 import { Dialog } from "../dialog/Dialog";
+import { useTranslate } from "../i18n";
 import { ThemeColor } from "../../types";
 
 // readonly string[] -> nécessaire uniquement pour @conform-to/react
@@ -104,6 +105,7 @@ export function SelectLegacy<O extends Option>({
   onFocus,
   onBlur,
 }: SelectProps<O>) {
+  const translate = useTranslate();
   const isControlled = typeof controlledValue !== "undefined";
   const divSelectionRef = useRef<HTMLDivElement>(null!);
 
@@ -293,6 +295,7 @@ export function SelectLegacy<O extends Option>({
           <Button
             withRipple={false}
             type="button"
+            aria-label={translate?.("button.erase")}
             icon
             variant="text"
             color="gray"
@@ -304,7 +307,7 @@ export function SelectLegacy<O extends Option>({
               handleSelect(null);
             }}
           >
-            <i className="fe-cancel"></i>
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         )}
         {!showCancelButton && showArrow && (
@@ -315,9 +318,10 @@ export function SelectLegacy<O extends Option>({
             variant="text"
             focusable={false}
             type="button"
+            aria-label={translate?.(isOpen ? "button.close" : "button.open")}
             size="input"
           >
-            <i className={isOpen ? "fe-angle-up" : "fe-angle-down"}></i>
+            <i className={isOpen ? "fe-angle-up" : "fe-angle-down"} aria-hidden="true"></i>
           </Button>
         )}
       </div>

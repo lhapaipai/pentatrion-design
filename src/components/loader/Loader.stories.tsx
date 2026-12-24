@@ -35,19 +35,19 @@ export const Context = () => {
       <Loader size="medium" color="yellow" />
       <Loader size="large" color="red" />
       <Loader size="small">
-        <i className="fe-search text-body-xs" />
+        <i className="fe-search text-body-xs" aria-hidden="true" />
       </Loader>
       <Loader size="medium" color="yellow">
-        <i className="fe-search text-body-md" />
+        <i className="fe-search text-body-md" aria-hidden="true" />
       </Loader>
       <Loader size="large" color="red">
-        <i className="fe-search text-body-xl" />
+        <i className="fe-search text-body-xl" aria-hidden="true" />
       </Loader>
       <Loader size="medium" color="gray" />
       <Loader color="custom" className="text-[#ff0000]" />
       <div className="flex">
         <Loader loading={isLoading} size="medium" color="gray">
-          <i className="fe-search text-body-md" />
+          <i className="fe-search text-body-md" aria-hidden="true" />
         </Loader>
         <Button onClick={() => setIsLoading((s) => !s)}>Toggle loading</Button>
       </div>
@@ -67,7 +67,7 @@ function LoaderWithProgression() {
           setProgression((p) => (p + 10) % 100);
         }}
       >
-        <i className="fe-star text-body-md" />
+        <i className="fe-star text-body-md" aria-hidden="true" />
       </Button>
     </Loader>
   );

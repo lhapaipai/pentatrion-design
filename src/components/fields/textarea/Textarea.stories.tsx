@@ -30,7 +30,7 @@ export const Context = () => {
           value="readonly yellow"
           action={
             <Button withRipple={false} icon variant="text" color="gray">
-              <i className="fe-clipboard-copy"></i>
+              <i className="fe-clipboard-copy" aria-hidden="true"></i>
             </Button>
           }
         />
@@ -42,7 +42,7 @@ export const Context = () => {
           color="gray"
           suffix={
             <Button withRipple={false} icon variant="text" color="gray">
-              <i className="fe-clipboard-copy"></i>
+              <i className="fe-clipboard-copy" aria-hidden="true"></i>
             </Button>
           }
           value="with suffix icon"

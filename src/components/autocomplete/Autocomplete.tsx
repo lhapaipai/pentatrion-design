@@ -33,6 +33,7 @@ import clsx from "clsx";
 import { getOptionLabel, getOptionValue } from "./util";
 import { Button } from "../button";
 import { Dialog } from "../dialog";
+import { useTranslate } from "../i18n";
 import { Loader } from "../loader";
 import { inputConfig, sizeVariant } from "../fields/text/Input";
 import { ThemeColor } from "../../types";
@@ -102,6 +103,7 @@ export function Autocomplete<O extends OptionLike = Option>({
   ref,
   ...rest
 }: AutocompleteProps<O>) {
+  const translate = useTranslate();
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -213,7 +215,7 @@ export function Autocomplete<O extends OptionLike = Option>({
         {icon !== false && (
           <div className="flex-center relative">
             <Loader loading={loading} size="input" color="gray" className="mr-2">
-              {icon === true ? <i className="fe-search text-body-md"></i> : icon}
+              {icon === true ? <i className="fe-search text-body-md" aria-hidden="true"></i> : icon}
             </Loader>
           </div>
         )}
@@ -267,6 +269,7 @@ export function Autocomplete<O extends OptionLike = Option>({
             <Button
               size="input"
               type="button"
+              aria-label={translate?.("button.erase")}
               withRipple={false}
               icon
               color="gray"
@@ -278,7 +281,7 @@ export function Autocomplete<O extends OptionLike = Option>({
                 onChangeSearchValue("", true);
               }}
             >
-              <i className="fe-cancel"></i>
+              <i className="fe-cancel" aria-hidden="true"></i>
             </Button>
           )}
           {icon === false && loading && <Loader size="medium" color="gray" />}

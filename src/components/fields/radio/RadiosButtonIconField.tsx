@@ -36,7 +36,7 @@ export function RadiosButtonIconField({
             value={option.value}
             defaultChecked={field.defaultValue === option.value}
           >
-            <i className={clsx(option.icon, iconClassName)}></i>
+            <i className={clsx(option.icon, iconClassName)} aria-hidden="true"></i>
             <span className="text-body-2xs max-w-full truncate">{option.label}</span>
           </RadioButton>
         ))}

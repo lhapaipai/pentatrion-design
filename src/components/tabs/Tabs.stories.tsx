@@ -64,7 +64,7 @@ export const Basic = () => {
         onChange={setId}
         action={
           <Button icon variant="text" color="gray">
-            <i className="fe-sidebar-collapse"></i>
+            <i className="fe-sidebar-collapse" aria-hidden="true"></i>
           </Button>
         }
       />

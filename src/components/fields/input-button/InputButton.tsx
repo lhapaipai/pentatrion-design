@@ -5,10 +5,12 @@ import {
   KeyboardEventHandler,
   MouseEventHandler,
   ReactNode,
+  useId,
 } from "react";
 import { ThemeColor } from "../../../types";
 import { inputConfig, sizeVariant } from "../text/Input";
 import { Button } from "../../button";
+import { useFieldLabelId } from "../field/FieldLabelContext";
 
 export interface InputButtonProps extends Omit<
   ComponentPropsWithRef<"div">,
@@ -45,6 +47,9 @@ export function InputButton({
   onBlur,
   ...rest
 }: InputButtonProps) {
+  const fieldLabelId = useFieldLabelId();
+  const valueId = useId();
+
   const handleKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
     if (disabled) return;
     if (event.key === "Enter" || event.key === " ") {
@@ -56,6 +61,7 @@ export function InputButton({
     <div className="w-full">
       <div
         role="button"
+        aria-labelledby={fieldLabelId && `${fieldLabelId} ${valueId}`}
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled}
         aria-readonly={readOnly}
@@ -84,6 +90,7 @@ export function InputButton({
           </div>
         )}
         <div
+          id={valueId}
           className={clsx(
             "flex flex-1 items-center truncate px-2",
             flexibleWidth && "w-0",
@@ -102,7 +109,7 @@ export function InputButton({
           type="button"
           size="input"
         >
-          <i className="fe-angle-down"></i>
+          <i className="fe-angle-down" aria-hidden="true"></i>
         </Button>
       </div>
     </div>

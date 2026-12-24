@@ -52,7 +52,7 @@ export const Context = () => {
         defaultValue="readonly input"
         suffix={
           <Button withRipple={true} icon size="input" variant="text" color="gray">
-            <i className="fe-clipboard-copy"></i>
+            <i className="fe-clipboard-copy" aria-hidden="true"></i>
           </Button>
         }
       />
@@ -60,7 +60,7 @@ export const Context = () => {
       <Input
         prefix={
           <span className={inputConfig.icon}>
-            <i className="fe-search"></i>
+            <i className="fe-search" aria-hidden="true"></i>
           </span>
         }
       />
@@ -69,7 +69,7 @@ export const Context = () => {
           className="flex-1"
           prefix={
             <Loader loading={isLoading} size="input" color="gray" className="mr-2">
-              <i className="fe-search text-body-md" />
+              <i className="fe-search text-body-md" aria-hidden="true" />
             </Loader>
           }
         />
@@ -78,14 +78,14 @@ export const Context = () => {
       <Input
         suffix={
           <Button size="input" withRipple={true} icon variant="text" color="gray">
-            <i className="fe-cancel"></i>
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         }
       />{" "}
       <Input
         suffix={
           <Button size="input" withRipple={true} icon variant="ghost" color="gray">
-            <i className="fe-cancel"></i>
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         }
       />
@@ -99,14 +99,14 @@ export const Context = () => {
             variant="text"
             color="gray"
           >
-            <i className="fe-cancel"></i>
+            <i className="fe-cancel" aria-hidden="true"></i>
           </Button>
         }
       />
       <Input
         suffix={
           <Loader loading={isLoading} size="medium" color="gray">
-            <i className="fe-search text-body-md" />
+            <i className="fe-search text-body-md" aria-hidden="true" />
           </Loader>
         }
       />

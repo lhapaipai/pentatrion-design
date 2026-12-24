@@ -147,8 +147,14 @@ export function ColorPicker({
               contentClassName="h-[320px] overflow-auto"
               className="rounded-t-2xl"
               action={
-                <Button icon variant="text" color="gray" onClick={() => setIsOpen(false)}>
-                  <i className="fe-cancel"></i>
+                <Button
+                  icon
+                  aria-label={t?.("button.close")}
+                  variant="text"
+                  color="gray"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <i className="fe-cancel" aria-hidden="true"></i>
                 </Button>
               }
             />
@@ -161,7 +167,7 @@ export function ColorPicker({
               </Button>
               {allowInherit && (
                 <Button icon type="button" variant="outlined" color="gray" onClick={handleInherit}>
-                  <i className="fe-settings"></i>
+                  <i className="fe-settings" aria-hidden="true"></i>
                   <span>{t?.("form.values.color.inherit") ?? "Par défault"}</span>
                 </Button>
               )}

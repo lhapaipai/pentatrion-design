@@ -25,6 +25,7 @@ import { setFloatingElemPositionForLinkEditor } from "../utils/setFloatingElemPo
 import { Button } from "../../../button";
 import { proseLinkVariant } from "../../../href";
 import { Dialog } from "../../../dialog";
+import { useTranslate } from "../../../i18n";
 import clsx from "clsx";
 import { FloatingOverlay } from "@floating-ui/react";
 
@@ -52,6 +53,7 @@ function FloatingLinkEditor({
   isLinkEditMode,
   setIsLinkEditMode,
 }: FloatingLinkEditorProps) {
+  const translate = useTranslate();
   const editorRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [linkUrl, setLinkUrl] = useState("");
@@ -272,22 +274,24 @@ function FloatingLinkEditor({
                   variant="light"
                   color="green"
                   type="button"
+                  aria-label={translate?.("button.validate")}
                   tabIndex={0}
                   onMouseDown={preventDefault}
                   onClick={handleLinkSubmission}
                 >
-                  <i className="fe-ok"></i>
+                  <i className="fe-ok" aria-hidden="true"></i>
                 </Button>
                 <Button
                   icon
                   color="red"
                   variant="text"
                   type="button"
+                  aria-label={translate?.("button.cancel")}
                   tabIndex={0}
                   onMouseDown={preventDefault}
                   onClick={() => void setIsLinkEditMode(false)}
                 >
-                  <i className="fe-cancel"></i>
+                  <i className="fe-cancel" aria-hidden="true"></i>
                 </Button>
               </>
             ) : (
@@ -304,6 +308,7 @@ function FloatingLinkEditor({
                 <Button
                   icon
                   type="button"
+                  aria-label={translate?.("button.edit")}
                   variant="light"
                   tabIndex={0}
                   onMouseDown={preventDefault}
@@ -313,10 +318,11 @@ function FloatingLinkEditor({
                     setIsLinkEditMode(true);
                   }}
                 >
-                  <i className="fe-pencil"></i>
+                  <i className="fe-pencil" aria-hidden="true"></i>
                 </Button>
                 <Button
                   type="button"
+                  aria-label={translate?.("button.delete")}
                   color="red"
                   variant="light"
                   icon
@@ -326,7 +332,7 @@ function FloatingLinkEditor({
                     editor.dispatchCommand(TOGGLE_LINK_COMMAND, null);
                   }}
                 >
-                  <i className="fe-trash"></i>
+                  <i className="fe-trash" aria-hidden="true"></i>
                 </Button>
               </div>
             )}
