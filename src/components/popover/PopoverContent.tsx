@@ -29,6 +29,7 @@ export function PopoverContent({ style, children, className, ref, ...props }: Pr
           {...context.getFloatingProps(props)}
         >
           <Dialog
+            role="presentation"
             placement={context.placement}
             color={context.color}
             className={clsx("motion-safe:animate-fade-in-list", className)}

@@ -158,7 +158,11 @@ export function ContextMenu({ targetRef, children, style, eventName = "contextme
             style={{ ...floatingStyles, ...style }}
             {...getFloatingProps()}
           >
-            <Dialog placement={context.placement} className="z-context-menu max-h-80 overflow-auto">
+            <Dialog
+              role="presentation"
+              placement={context.placement}
+              className="z-context-menu max-h-80 overflow-auto"
+            >
               {Children.map(
                 children,
                 (child, index) =>

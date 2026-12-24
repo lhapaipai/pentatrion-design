@@ -377,7 +377,7 @@ export function SelectLegacy<O extends Option>({
                           )}
                           data-presentation="compact"
                           role="option"
-                          aria-selected={isActive && isSelected}
+                          aria-selected={isSelected}
                           tabIndex={isActive ? 0 : -1}
                           ref={(node) => {
                             listRef.current[index] = node;

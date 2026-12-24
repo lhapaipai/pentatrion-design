@@ -64,6 +64,7 @@ export const DropdownMenu = ({
               {...popover.getFloatingProps(props)}
             >
               <Dialog
+                role="presentation"
                 placement={popover.placement}
                 color={popover.color}
                 className={clsx(

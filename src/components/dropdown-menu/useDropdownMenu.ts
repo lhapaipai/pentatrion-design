@@ -76,7 +76,7 @@ export function useDropdownMenu({
     // enabled: isUncontrolled,
   });
   const dismiss = useDismiss(context);
-  const role = useRole(context);
+  const role = useRole(context, { role: "menu" });
   const listNav = useListNavigation(context, {
     listRef: elementsRef,
     activeIndex,

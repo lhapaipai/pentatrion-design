@@ -674,6 +674,9 @@ getItemProps({
 **Point d'attention** : la story `Advanced` mélange au menu du contenu libre (infos utilisateur, `SelectLegacy`, séparateur `div`). Avec `role="menu"`, ce mélange n'est pas valide en ARIA.
 - **Pragmatique** : une prop `role?: "menu" | "dialog"`, `"menu"` par défaut. En mode `"dialog"`, les items n'ont pas `role="menuitem"`, et le contenu mixte reste valide avec une navigation à la touche Tab.
 - **Complète** : fournir `DropdownMenuSeparator` (`role="separator"`) et `DropdownMenuGroup` (`role="group"` + `aria-labelledby`), et documenter qu'un menu ne contient pas de champ.
+- **Autre piste** : des props `header` et `footer` sur `DropdownMenu`, rendues hors de l'élément `role="menu"`. Il faut alors porter `role="menu"`, son `id` et son `aria-labelledby` sur la `div` interne qui entoure les items.
+
+Cas réel : le menu utilisateur de melodineo (`DropdownUserAccount.tsx`) contient l'e-mail et, sur mobile, des liens de pied de page.
 
 #### DDM-2 à DDM-5 — Autres constats
 
@@ -1674,19 +1677,22 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 
 ### Étape 1 — Primitives à fort effet de levier (petits changements)
 
-- [ ] P1 — `<Dialog role="none">` dans Select, SelectLegacy, Autocomplete, ContextMenu, DropdownMenu, Popover, Tooltip
+- [x] P1 — `<Dialog role="presentation">` (synonyme de `none`) dans Select, SelectLegacy, Autocomplete, ContextMenu, DropdownMenu, Popover, Tooltip (couvre aussi SEL-3, SLG-4, AC-6, CTX-2, POP-3, TT-3)
 - [ ] P2.a / P2.b — `Button` : `aria-pressed` optionnel, suppression de `role="button"`, variant `current` étendu
 - [ ] HRB-1 à HRB-3 — `HrefButton` : rôle, `aria-checked`, lien désactivé
 - [ ] P6 — `@custom-variant dark`
 - [ ] P7 — refs des déclencheurs `asChild`
-- [ ] DDM-1 — `useRole(context, { role: "menu" })`
+- [x] DDM-1 — `useRole(context, { role: "menu" })`
+- [x] DDM-2 — suppression d'`aria-selected` sur `DropdownMenuItem`
+- [ ] DDM-1 (suite) — contenu mixte dans un `role="menu"` : solution à choisir (voir « Point d'attention » de DDM-1)
 
 ### Étape 2 — Bloquants
 
 - [ ] TAB-1, TAB-2 — clavier des Tabs
 - [ ] CTX-1 — activation clavier du ContextMenu
 - [ ] STAR-1 — notation au clavier quand la valeur vaut `null` (+ STAR-2 à STAR-5)
-- [ ] SEL-1, SEL-2 — nom du combobox, `aria-selected`
+- [ ] SEL-1 — nom du combobox
+- [x] SEL-2 — `aria-selected` des options
 - [ ] SLG-1 — nom de SelectLegacy
 - [ ] WYS-1, WYS-2 — nom et `aria-multiline` du wysiwyg
 - [ ] IB-1, IB-2 — InputButton
@@ -1700,8 +1706,10 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 - [ ] CHK-1 — `indeterminate`
 - [ ] OTP-1, OTP-2 — TOTP
 - [ ] FIL-1 à FIL-5 — FileField
-- [ ] AC-1 à AC-5 — Autocomplete
-- [ ] SLG-2 à SLG-6 — SelectLegacy
+- [x] AC-1, AC-3 — combobox en double, Entrée qui soumet le formulaire
+- [ ] AC-2, AC-4, AC-5 — Autocomplete
+- [x] SLG-2 — `aria-selected` des options de SelectLegacy
+- [ ] SLG-3, SLG-5, SLG-6 — SelectLegacy
 - [ ] COL-1 à COL-7 — couleurs
 - [ ] WYS-3 à WYS-14 — wysiwyg
 

@@ -30,7 +30,6 @@ export function DropdownMenuItem({
       ref={ref}
       role="menuitem"
       data-presentation={presentation}
-      aria-selected={isActive}
       tabIndex={isActive ? 0 : -1}
       {...getItemProps({
         ...rest,

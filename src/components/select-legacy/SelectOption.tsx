@@ -18,7 +18,7 @@ export function SelectOption<O extends Option>({ label }: Props<O>) {
       ref={ref}
       role="option"
       data-presentation="compact"
-      aria-selected={isActive && isSelected}
+      aria-selected={isSelected}
       tabIndex={isActive ? 0 : -1}
       {...getItemProps({
         onClick: () => handleSelect(index),

@@ -64,7 +64,7 @@ export function SelectOptionComponent({ icon, label }: StarOption) {
       ref={ref}
       role="option"
       data-presentation="compact"
-      aria-selected={isActive && isSelected}
+      aria-selected={isSelected}
       tabIndex={isActive ? 0 : -1}
       {...getItemProps({
         onClick: () => handleSelect(index),
