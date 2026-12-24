@@ -51,7 +51,7 @@ export function Field({
   const hintElement = hint && <span className="text-body-sm text-gray-6">{hint}</span>;
   const errorsElement = errors && typeof errors !== "boolean" && (
     <span
-      className="text-red-4 dark:text-red-2 font-medium"
+      className="text-red-4 font-medium"
       aria-live="polite"
       role="status"
       data-testid={dataTestId ? `input-field/alert/${dataTestId}` : undefined}
@@ -61,7 +61,7 @@ export function Field({
     </span>
   );
   const warningElement = warning && typeof warning !== "boolean" && (
-    <span className="text-orange-4 dark:text-orange-2 font-medium" aria-live="polite" role="status">
+    <span className="text-orange-4 font-medium" aria-live="polite" role="status">
       <i className="fe-circle-exclamation"></i>
       <span data-testid={dataTestId ? `input-field/warning/${dataTestId}` : undefined}>
         {warning}

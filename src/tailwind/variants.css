@@ -9,6 +9,8 @@
   }
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @custom-variant current {
   &[aria-pressed="true"],
   &[aria-checked="true"],

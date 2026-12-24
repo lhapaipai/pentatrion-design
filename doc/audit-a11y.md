@@ -445,7 +445,15 @@ L'indicateur visuel (astérisque) relève du § 11.
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
-L'aspect ne change que dans la combinaison aujourd'hui fautive, où système et classe sont en désaccord. C'est un correctif de bug, pas un restylage.
+Dans `Field.tsx`, retirer aussi `dark:text-red-2` et `dark:text-orange-2`. La palette s'inverse déjà sous `.dark` : ces classes faisaient une double inversion, et le variant corrigé les aurait activées dans toutes les zones `.dark` (erreur à 4,18:1 au lieu de 10,37:1).
+
+L'aspect ne change que là où système et classe sont en désaccord :
+- **système sombre, interface claire** : corrigé (messages de `Field`, ombres, survol des boutons `text`) ;
+- **système clair, zone `.dark`** : le survol des boutons `text` passe à 50 % d'opacité, `Dialog` et `Flash` prennent `shadow-dark`. C'est le rendu prévu en sombre.
+
+Le retrait dans `Field` change aussi le cas où système et classe sont tous deux sombres : les messages y gagnent en contraste.
+
+**Effet dans melodineo** : aucun utilitaire `dark:` propre au projet. `.dark` n'y est posé que sur des zones à fond sombre (pages publiques, blocs, en-tête d'événement). Seul changement pour un système clair : le survol des boutons `text` dans ces zones (icônes sociales du footer, bloc événements).
 
 ### P7 — Les déclencheurs `asChild` perdent `setReference` · mineur à majeur · 2.4.3
 
@@ -1582,7 +1590,7 @@ Pour information. Fonds : `#ffffff` en clair, `#151d1d` en sombre.
 | Usage | Couleurs | Ratio |
 |---|---|---|
 | Erreur `text-red-4`, `Field.tsx:54` (clair) | `#e63e3e` / `#fff` | **4,10** |
-| Erreur `dark:text-red-2` (sombre) | `#e63e3e` / `#151d1d` | **4,18** |
+| ~~Erreur `dark:text-red-2` (sombre)~~ corrigé avec P6 : `text-red-4` | `#ffb7b7` / `#151d1d` | 10,37 |
 | Avertissement `text-orange-4`, `Field.tsx:64` (clair) | `#e68c35` / `#fff` | **2,57** |
 | Placeholder par défaut (preflight : 50 % de `currentColor`) | ≈ `#989898` / `#fff` | **2,88** (sombre ≈ 4,12) |
 | Placeholder `text-gray-5` d'InputButton (clair) | `#8c8c8c` / `#fff` | **3,36** |
@@ -1680,7 +1688,7 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 - [x] P1 — `<Dialog role="presentation">` (synonyme de `none`) dans Select, SelectLegacy, Autocomplete, ContextMenu, DropdownMenu, Popover, Tooltip (couvre aussi SEL-3, SLG-4, AC-6, CTX-2, POP-3, TT-3)
 - [x] P2.a / P2.b — `Button` : `aria-pressed` optionnel, suppression de `role="button"`, variant `current` étendu (version pragmatique, `tabIndex` inchangé)
 - [x] HRB-1 à HRB-3 — `HrefButton` : rôle, `aria-current` à la place d'`aria-checked`, lien désactivé
-- [ ] P6 — `@custom-variant dark`
+- [x] P6 — `@custom-variant dark` + retrait de `dark:text-red-2` / `dark:text-orange-2` dans `Field`
 - [ ] P7 — refs des déclencheurs `asChild`
 - [x] DDM-1 — `useRole(context, { role: "menu" })`
 - [x] DDM-2 — suppression d'`aria-selected` sur `DropdownMenuItem`
