@@ -11,3 +11,7 @@ HrefButton: explicit `role="button"` removed, it is now exposed as a link. `sele
 The `dark:` variant now follows the `.dark` class, like the color tokens, instead of the system `prefers-color-scheme`. This applies to every project importing `pentatrion-design/tailwind`, including its own `dark:` utilities.
 
 Field: error and warning messages keep a readable contrast inside a `.dark` container.
+
+ModalTrigger, PopoverTrigger, TooltipTrigger: with `asChild`, the trigger element is now always registered as the floating reference, even when the child has its own `ref`. Closing a modal opened from an `asChild` trigger returns the focus to that trigger. Without `asChild`, a `ref` set on a child is no longer attached to the trigger button.
+
+DropdownMenuNested: the root trigger is registered again as the floating reference, which fixes the menu position and closing it with a second click.

@@ -10,17 +10,18 @@ interface Props extends HTMLProps<HTMLElement> {
 
 export function PopoverTrigger({ children, asChild = false, ref, ...props }: Props) {
   const context = usePopoverContext();
-  const childrenRef = (children as any).ref;
+  const childrenRef = asChild && isValidElement(children) ? (children.props as any).ref : undefined;
 
   const mergedRefs = useMergeRefs([context.refs.setReference, ref, childrenRef]);
 
   if (asChild && isValidElement(children)) {
     return cloneElement(
       children,
+      // oxlint-disable-next-line react/refs -- la ref est transmise, pas lue pendant le rendu
       context.getReferenceProps({
-        ref: mergedRefs,
         ...props,
         ...(children.props ?? {}),
+        ref: mergedRefs,
         // @ts-ignore
         "data-state": context.open ? "open" : "closed",
       }),

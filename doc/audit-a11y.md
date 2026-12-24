@@ -466,7 +466,8 @@ Le retrait dans `Field` change aussi le cas où système et classe sont tous deu
 **Effet**
 - `domReference` vaut `null`.
 - Le retour du focus s'appuie alors sur l'élément focalisé au moment de l'ouverture. Sous Safari, un clic ne donne pas le focus à un bouton : **le focus est perdu à la fermeture**.
-- Pour `MenuItemWithChildren`, le clic sur le déclencheur est sans doute compté comme un clic extérieur, et le positionnement est probablement cassé (à valider en rendu).
+- Pour `MenuItemWithChildren`, le clic sur le déclencheur ne le referme pas, et le menu est positionné en (0, 0) (constaté sous jsdom).
+- Hors `asChild`, la ref d'un enfant (`<ModalTrigger><i ref={r} /></ModalTrigger>`) reçoit le bouton au lieu de l'enfant.
 
 **Correctif** : placer `ref` en dernier.
 
@@ -475,7 +476,10 @@ getReferenceProps({ ...props, ...children.props, ref: mergedRefs, "data-state": 
 ```
 
 - Dans `ModalTrigger` et `MenuItemWithChildren`, utiliser la ref fusionnée.
-- Remplacer `(children as any).ref` par `(children.props as any).ref`.
+- Ne lire la ref de l'enfant qu'en `asChild` : `asChild && isValidElement(children) ? (children.props as any).ref : undefined`. Sans cette garde, un enfant texte ou plusieurs enfants n'ont pas de `props` et le composant plante.
+- `DropdownMenuTrigger` n'est pas modifié : `Button asChild` passe par `Slot`, qui compose déjà les refs.
+
+**Effet dans melodineo** : seuls les boutons d'ajout d'`AudiosBlockForm` et de `VideosBlockForm` (`ModalTrigger asChild`) changent. Le focus y revient à la fermeture de la modale, même si le clic ne l'avait pas donné au bouton.
 
 ---
 
@@ -705,7 +709,7 @@ Cas réel : le menu utilisateur de melodineo (`DropdownUserAccount.tsx`) contien
 
 | ID | Sév. | Où | Problème | Correctif |
 |---|---|---|---|---|
-| NST-1 | majeur | `MenuItemWithChildren.tsx:164` | Régression de ref (P7). | `ref={mergedRefs}` |
+| NST-1 | majeur | `MenuItemWithChildren.tsx:164` | Régression de ref (P7). | `ref={mergedRefs as any}` |
 | NST-2 | majeur, 2.4.7 | `MenuItem.tsx:23` | Focus peu visible, comme CTX-3. | `focus-visible:bg-gray-1` sur `.option`. |
 | NST-3 | mineur | `MenuItemWithChildren.tsx:83` | `bubbles: true` : Échap ferme tout l'arbre de menus. L'APG demande de ne fermer que le sous-menu courant et de rendre le focus à l'item parent. | `useDismiss(context, { bubbles: { escapeKey: false } })`. Compromis : l'exemple officiel de floating-ui choisit `true`. |
 
@@ -1674,7 +1678,7 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 - **Tabs** : contour de focus rogné par `overflow-x-scroll` (TAB-6).
 - **Accordion** : `-mt-px` et `hover:z-1` inchangés avec un wrapper `role="heading"` (ACC-4).
 - **Table** : perte de sémantique en `display: block` sous `lg` (TBL-3).
-- **DropdownMenuNested** : positionnement probablement cassé par la régression de ref (NST-1).
+- **DropdownMenuNested** : positionnement et fermeture au second clic, après la correction de la ref (NST-1).
 - **DateField** : comportement exact lors de l'effacement d'un segment.
 - **Tooltip** : annonce de la description quand `aria-describedby` est posé juste après le focus (TT-5).
 - **Lecteurs d'écran** (NVDA + Firefox/Chrome, VoiceOver + Safari) : annonce des live regions après correctifs (P3.c, SNK-3, AC-5).
@@ -1689,7 +1693,7 @@ Ces points n'ont pas pu être confirmés sans navigateur :
 - [x] P2.a / P2.b — `Button` : `aria-pressed` optionnel, suppression de `role="button"`, variant `current` étendu (version pragmatique, `tabIndex` inchangé)
 - [x] HRB-1 à HRB-3 — `HrefButton` : rôle, `aria-current` à la place d'`aria-checked`, lien désactivé
 - [x] P6 — `@custom-variant dark` + retrait de `dark:text-red-2` / `dark:text-orange-2` dans `Field`
-- [ ] P7 — refs des déclencheurs `asChild`
+- [x] P7 — refs des déclencheurs `asChild` (ModalTrigger, PopoverTrigger, TooltipTrigger) et de `MenuItemWithChildren` (couvre aussi NST-1)
 - [x] DDM-1 — `useRole(context, { role: "menu" })`
 - [x] DDM-2 — suppression d'`aria-selected` sur `DropdownMenuItem`
 - [ ] DDM-1 (suite) — contenu mixte dans un `role="menu"` : solution à choisir (voir « Point d'attention » de DDM-1)

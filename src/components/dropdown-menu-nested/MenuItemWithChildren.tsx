@@ -161,7 +161,7 @@ export function MenuItemWithChildren({
         </button>
       ) : (
         <TriggerComponent
-          ref={ref}
+          ref={mergedRefs as any}
           data-open={isOpen ? "" : undefined}
           data-focus-inside={hasFocusInside ? "" : undefined}
           {...props}
