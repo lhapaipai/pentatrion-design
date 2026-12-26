@@ -1,5 +1,5 @@
 import { Badge } from ".";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { action } from "storybook/actions";
 
 const onClickAction = action("onClick");

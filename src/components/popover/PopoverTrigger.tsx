@@ -1,4 +1,5 @@
-import { HTMLProps, RefObject, cloneElement, isValidElement } from "react";
+import type { HTMLProps, RefObject } from "react";
+import { cloneElement, isValidElement } from "react";
 import { usePopoverContext } from ".";
 import { useMergeRefs } from "@floating-ui/react";
 import { Button } from "../button";

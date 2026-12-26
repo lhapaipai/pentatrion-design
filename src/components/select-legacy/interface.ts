@@ -1,4 +1,4 @@
-import { BBox, Geometry } from "geojson";
+import type { BBox, Geometry } from "geojson";
 
 export type OptionLike = Option | GeoOption;
 

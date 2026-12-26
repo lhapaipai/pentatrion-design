@@ -1,6 +1,6 @@
-import { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import { parseError } from "../../lib";
-import { ToastOptions, Message } from "./types";
+import type { ToastOptions, Message } from "./types";
 
 class ToastsManager {
   protected setToasts: Dispatch<SetStateAction<Message[]>> | null = null;

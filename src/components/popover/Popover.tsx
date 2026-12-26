@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { PopoverOptions } from "./interface";
+import type { ReactNode } from "react";
+import type { PopoverOptions } from "./interface";
 import { PopoverContext, usePopover } from ".";
 
 interface Props extends PopoverOptions {

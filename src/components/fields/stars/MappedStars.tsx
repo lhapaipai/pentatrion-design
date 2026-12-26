@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import { ChangeEvent, ComponentPropsWithRef, RefObject, useRef, useState } from "react";
+import type { ChangeEvent, ComponentPropsWithRef, RefObject } from "react";
+import { useRef, useState } from "react";
 import { useMergeRefs } from "../../../hooks";
 import { Button } from "../../button";
 import { useTranslate } from "../../i18n";

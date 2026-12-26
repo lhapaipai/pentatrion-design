@@ -1,5 +1,6 @@
-import { ReactNode, isValidElement } from "react";
-import { TooltipOptions } from "./interface";
+import type { ReactNode } from "react";
+import { isValidElement } from "react";
+import type { TooltipOptions } from "./interface";
 import { Tooltip } from "./Tooltip";
 import { TooltipContent } from "./TooltipContent";
 import { TooltipTrigger } from "./TooltipTrigger";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Snack } from "../snack";
-import { Message } from "./types";
+import type { Message } from "./types";
 
 import { manager } from "./toastsManager";
 

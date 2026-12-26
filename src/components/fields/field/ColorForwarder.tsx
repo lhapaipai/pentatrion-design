@@ -1,5 +1,5 @@
-import { ComponentPropsWithRef, ReactNode } from "react";
-import { ThemeColor } from "../../../types";
+import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ThemeColor } from "../../../types";
 
 interface Props extends ComponentPropsWithRef<"div"> {
   color?: ThemeColor;

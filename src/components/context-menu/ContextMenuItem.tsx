@@ -1,4 +1,5 @@
-import React, { ComponentPropsWithRef, ReactNode, RefObject } from "react";
+import type { ComponentPropsWithRef, ReactNode, RefObject } from "react";
+import React from "react";
 import clsx from "clsx";
 
 export type ContextMenuItemMouseEvent =

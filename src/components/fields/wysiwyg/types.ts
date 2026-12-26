@@ -1,4 +1,4 @@
-import { SerializedEditorState } from "lexical";
+import type { SerializedEditorState } from "lexical";
 import { z } from "zod/v4-mini";
 import { isPlausibleLexicalState } from "./config/validation";
 

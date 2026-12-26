@@ -1,5 +1,5 @@
-import { ThemeColor } from "../../types";
-import { Meta } from "@storybook/react-vite";
+import type { ThemeColor } from "../../types";
+import type { Meta } from "@storybook/react-vite";
 import { useState } from "react";
 
 import { Button } from "./Button";

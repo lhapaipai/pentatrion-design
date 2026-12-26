@@ -1,11 +1,12 @@
 import { Modal, ModalContent, ModalFooter } from "pentatrion-design/modal";
 import { useState } from "react";
-import { Field, FieldProps } from "pentatrion-design/fields/field";
+import type { FieldProps } from "pentatrion-design/fields/field";
+import { Field } from "pentatrion-design/fields/field";
 import { Button } from "pentatrion-design/button";
 import { Tabs } from "pentatrion-design/tabs";
 import clsx from "clsx";
 import { ColorPreview } from "./ColorPreview";
-import { Chromaticity } from "./config";
+import type { Chromaticity } from "./config";
 import { ChromaticityGrid } from "./ChromaticityGrid";
 import { ChromaticityArea } from "./ChromaticityArea";
 import { useTranslate } from "../i18n";

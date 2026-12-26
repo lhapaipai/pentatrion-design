@@ -1,10 +1,11 @@
-import { ComponentProps, RefObject, useImperativeHandle, useRef } from "react";
+import type { ComponentProps, RefObject } from "react";
+import { useImperativeHandle, useRef } from "react";
 import clsx from "clsx";
 import { Loader, RoundedRectLoader } from "../loader";
 import { useRipple } from "../../hooks";
 import { Slot } from "../slot";
 import { cva } from "class-variance-authority";
-import { ThemeColor } from "../../types";
+import type { ThemeColor } from "../../types";
 
 function loaderColor(color: ThemeColor): ThemeColor {
   switch (color) {

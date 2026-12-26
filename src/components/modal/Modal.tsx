@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { ModalOptions } from "./interface";
+import type { ReactNode } from "react";
+import type { ModalOptions } from "./interface";
 import { useModal } from "./useModal";
 import { ModalContext } from "./useModalContext";
 

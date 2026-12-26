@@ -1,5 +1,5 @@
-import { Placement } from "@floating-ui/react";
-import { ThemeBaseColor } from "../../types";
+import type { Placement } from "@floating-ui/react";
+import type { ThemeBaseColor } from "../../types";
 
 export interface PopoverOptions {
   initialOpen?: boolean;

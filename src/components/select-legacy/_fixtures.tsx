@@ -1,6 +1,7 @@
 import { useListItem } from "@floating-ui/react";
 import clsx from "clsx";
-import { useSelect, SelectSelectionProps, Option } from ".";
+import type { SelectSelectionProps, Option } from ".";
+import { useSelect } from ".";
 
 export const departments = [
   { value: "38", label: "Isère" },

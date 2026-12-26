@@ -1,5 +1,7 @@
-import { Dispatch, RefObject, SetStateAction, useMemo, useRef, useState } from "react";
-import { PopoverOptions } from "./interface";
+import type { Dispatch, RefObject, SetStateAction } from "react";
+import { useMemo, useRef, useState } from "react";
+import type { PopoverOptions } from "./interface";
+import type { UseInteractionsReturn } from "@floating-ui/react";
 import {
   arrow,
   autoUpdate,
@@ -10,11 +12,10 @@ import {
   useDismiss,
   useFloating,
   useInteractions,
-  UseInteractionsReturn,
   useRole,
   type UseFloatingReturn,
 } from "@floating-ui/react";
-import { ThemeBaseColor } from "../../types";
+import type { ThemeBaseColor } from "../../types";
 
 const arrowWidth = 12;
 

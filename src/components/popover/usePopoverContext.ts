@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { usePopover } from "./usePopover";
+import type { usePopover } from "./usePopover";
 
 type ContextType = ReturnType<typeof usePopover> | null;
 

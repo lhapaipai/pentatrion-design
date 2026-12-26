@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { colord, extend } from "colord";
 import harmoniesPlugin, { type HarmonyType } from "colord/plugins/harmonies";
-import { RawColor } from "./config";
+import type { RawColor } from "./config";
 import { colorButtonStyle } from "./NamedColorGrid";
 import { useTranslate } from "../i18n";
 

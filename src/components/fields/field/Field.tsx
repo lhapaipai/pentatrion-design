@@ -1,4 +1,5 @@
-import { ReactNode, useId } from "react";
+import type { ReactNode } from "react";
+import { useId } from "react";
 import { type ThemeColor } from "../../../types";
 import { isArrayOfString } from "../../../lib/arrUtil";
 import { Slot } from "../../slot";

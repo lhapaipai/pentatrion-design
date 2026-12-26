@@ -12,7 +12,7 @@ import { coerceFormValue } from "@conform-to/zod/v4/future";
 import { DateField } from "./DateField";
 import { dateTimeLocalSchema, formatDateTimeLocal } from "./dateTimeLocal";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 
 const meta = {
   title: "Components/fields/Date",

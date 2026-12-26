@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type {} from "storybook/internal/types";
-import { UserConfig } from "vite";
+import type { UserConfig } from "vite";
 
 const projectDir = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -13,11 +13,7 @@ const config: StorybookConfig = {
     `${projectDir}/src/components/**/*.stories.@(ts|tsx)`,
   ],
 
-  addons: [
-    "@storybook/addon-links",
-    "@storybook/addon-themes",
-    "@storybook/addon-docs"
-  ],
+  addons: ["@storybook/addon-links", "@storybook/addon-themes", "@storybook/addon-docs"],
 
   framework: {
     name: "@storybook/react-vite",
@@ -44,6 +40,6 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       optimizeDeps: {},
     } satisfies UserConfig);
-  }
+  },
 };
 export default config;

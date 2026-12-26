@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { Meta } from "@storybook/react-vite";
 import { ColorPicker } from "./ColorPicker";
-import { Color, type BrandPalette, defaultNamedColor, RawColor } from "./config";
+import type { Color, RawColor } from "./config";
+import { type BrandPalette, defaultNamedColor } from "./config";
 import { getColorValue } from "../../lib/palette";
 
 const meta = {

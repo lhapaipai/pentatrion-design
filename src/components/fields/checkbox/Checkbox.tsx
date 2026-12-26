@@ -1,7 +1,8 @@
-import { ComponentProps, RefObject } from "react";
+import type { ComponentProps, RefObject } from "react";
 import { type ThemeColor } from "../../../types";
 import clsx from "clsx";
-import { ButtonProps, buttonVariants } from "../../button";
+import type { ButtonProps } from "../../button";
+import { buttonVariants } from "../../button";
 
 export interface CheckboxProps extends ComponentProps<"input"> {
   indeterminate?: boolean;

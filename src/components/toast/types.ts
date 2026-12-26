@@ -1,4 +1,4 @@
-import { ThemeBaseColor } from "../../types";
+import type { ThemeBaseColor } from "../../types";
 
 export type Message = {
   content: string;

@@ -4,7 +4,7 @@ import {
   FloatingPortal,
   useMergeRefs,
 } from "@floating-ui/react";
-import { ComponentProps, RefObject } from "react";
+import type { ComponentProps, RefObject } from "react";
 import { useModalContext } from "./useModalContext";
 import clsx from "clsx";
 import { Dialog } from "../dialog/Dialog";

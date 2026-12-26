@@ -1,7 +1,8 @@
-import { ComponentProps, useState, ChangeEvent, useRef, useEffect, useEffectEvent } from "react";
+import type { ComponentProps, ChangeEvent } from "react";
+import { useState, useRef, useEffect, useEffectEvent } from "react";
 
 import clsx from "clsx";
-import { ThemeColor } from "../../../types";
+import type { ThemeColor } from "../../../types";
 
 export interface RangeProps extends Omit<
   ComponentProps<"input">,

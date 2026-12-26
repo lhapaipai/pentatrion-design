@@ -1,6 +1,7 @@
 import { cloneElement, isValidElement } from "react";
 import { useMergeRefs } from "@floating-ui/react";
-import { Button, ButtonProps } from "../button/Button";
+import type { ButtonProps } from "../button/Button";
+import { Button } from "../button/Button";
 import { useModalContext } from "./useModalContext";
 
 interface Props extends ButtonProps {

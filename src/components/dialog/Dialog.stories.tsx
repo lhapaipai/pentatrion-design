@@ -1,4 +1,4 @@
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { Dialog } from "./Dialog";
 import { Button } from "../button";
 

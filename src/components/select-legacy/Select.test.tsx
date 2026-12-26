@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 
 import { describe, expect, it } from "vitest";
 import { SelectLegacy } from "./Select";
-import { Option } from "./interface";
+import type { Option } from "./interface";
 
 describe("<Select />", () => {
   it("should open on click", async () => {

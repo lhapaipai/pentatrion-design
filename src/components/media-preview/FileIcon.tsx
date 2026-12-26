@@ -1,4 +1,4 @@
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { getIconByMime } from "./getIconByMime";
 import clsx from "clsx";
 

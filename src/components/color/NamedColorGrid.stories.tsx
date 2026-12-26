@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { Meta } from "@storybook/react-vite";
 import { NamedColorGrid } from "./NamedColorGrid";
-import { defaultNamedColor, BrandPalette } from "./config";
+import type { BrandPalette } from "./config";
+import { defaultNamedColor } from "./config";
 import { getColorValue } from "../../lib/palette";
 
 const meta = {

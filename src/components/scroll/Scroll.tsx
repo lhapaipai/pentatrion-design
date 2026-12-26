@@ -1,4 +1,5 @@
-import { ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
+import type { ComponentPropsWithoutRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 
 const TOLERANCE = 5;

@@ -1,4 +1,5 @@
-import { ComponentProps, RefObject, useCallback, useEffect } from "react";
+import type { ComponentProps, RefObject } from "react";
+import { useCallback, useEffect } from "react";
 import clsx from "clsx";
 import { useTranslate } from "../i18n";
 

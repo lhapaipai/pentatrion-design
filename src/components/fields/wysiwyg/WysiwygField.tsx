@@ -4,7 +4,8 @@ import type { RefObject } from "react";
 import type { ToolbarVariantProps } from "./style";
 import type { WysiwygRef } from "./Wysiwyg";
 import { Wysiwyg } from "./Wysiwyg";
-import { parseStringifiedWysiwygValue, serializeWysiwygValue, WysiwygValue } from "./types";
+import type { WysiwygValue } from "./types";
+import { parseStringifiedWysiwygValue, serializeWysiwygValue } from "./types";
 
 interface Props extends Omit<FieldProps, "errors" | "children" | "group"> {
   name: FieldName<WysiwygValue | undefined | null>;

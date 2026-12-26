@@ -1,6 +1,8 @@
-import { FieldName, useControl, useField } from "@conform-to/react/future";
-import { BrandPalette, Color, ColorInput, ColorPicker, RawColor } from "../../color";
-import { FieldProps } from "../field";
+import type { FieldName } from "@conform-to/react/future";
+import { useControl, useField } from "@conform-to/react/future";
+import type { BrandPalette, Color, ColorInput, RawColor } from "../../color";
+import { ColorPicker } from "../../color";
+import type { FieldProps } from "../field";
 
 interface Props extends Omit<FieldProps, "children" | "group"> {
   name: FieldName<ColorInput | null | undefined>;

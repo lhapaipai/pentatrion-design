@@ -1,6 +1,8 @@
-import { FieldName, useControl, useField } from "@conform-to/react/future";
-import { Chromaticity, ChromaticityPicker } from "../../color";
-import { FieldProps } from "../field";
+import type { FieldName } from "@conform-to/react/future";
+import { useControl, useField } from "@conform-to/react/future";
+import type { Chromaticity } from "../../color";
+import { ChromaticityPicker } from "../../color";
+import type { FieldProps } from "../field";
 
 interface Props extends Omit<FieldProps, "children" | "group"> {
   name: FieldName<Chromaticity | null | undefined>;

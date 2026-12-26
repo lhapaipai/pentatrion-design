@@ -1,7 +1,7 @@
 import { useListItem } from "@floating-ui/react";
 import clsx from "clsx";
 import { useDropdownMenuContext } from "./useDropdownMenuContext";
-import { ComponentProps, MouseEvent, ReactNode } from "react";
+import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { Slot } from "../slot";
 
 interface Props extends ComponentProps<"button"> {

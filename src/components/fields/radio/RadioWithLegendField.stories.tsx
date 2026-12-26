@@ -7,9 +7,10 @@ import {
   useFormData,
   getFieldValue,
 } from "@conform-to/react/future";
-import { RadiosWithLegendField, RadioWithLegendOption } from "./RadioWithLegendField";
+import type { RadioWithLegendOption } from "./RadioWithLegendField";
+import { RadiosWithLegendField } from "./RadioWithLegendField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 
 const meta = {
   title: "Components/fields/Radio",

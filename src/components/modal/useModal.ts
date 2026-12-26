@@ -1,15 +1,9 @@
-import { Dispatch, SetStateAction, useMemo, useState } from "react";
-import { ModalOptions } from "./interface";
-import {
-  useClick,
-  useDismiss,
-  useFloating,
-  UseFloatingReturn,
-  useInteractions,
-  UseInteractionsReturn,
-  useRole,
-} from "@floating-ui/react";
-import { ThemeBaseColor } from "../../types";
+import type { Dispatch, SetStateAction } from "react";
+import { useMemo, useState } from "react";
+import type { ModalOptions } from "./interface";
+import type { UseFloatingReturn, UseInteractionsReturn } from "@floating-ui/react";
+import { useClick, useDismiss, useFloating, useInteractions, useRole } from "@floating-ui/react";
+import type { ThemeBaseColor } from "../../types";
 
 export type UseModalReturn = {
   open: boolean;

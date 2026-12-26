@@ -1,4 +1,5 @@
-import { Dispatch, HTMLProps, SetStateAction, createContext } from "react";
+import type { Dispatch, HTMLProps, SetStateAction } from "react";
+import { createContext } from "react";
 
 export const MenuContext = createContext<{
   getItemProps: (userProps?: HTMLProps<HTMLElement>) => Record<string, unknown>;

@@ -1,15 +1,8 @@
-import {
-  useState,
-  ChangeEvent,
-  useRef,
-  KeyboardEvent,
-  ComponentProps,
-  useEffect,
-  useEffectEvent,
-} from "react";
+import type { ChangeEvent, KeyboardEvent, ComponentProps } from "react";
+import { useState, useRef, useEffect, useEffectEvent } from "react";
 
 import clsx from "clsx";
-import { ThemeColor } from "../../../types";
+import type { ThemeColor } from "../../../types";
 
 export const formatTime = (time: number) => {
   if (!Number.isFinite(time) || time < 0) {

@@ -5,7 +5,7 @@ import { Button } from "../button";
 import { Dialog } from "../dialog";
 import { useTranslate } from "../i18n";
 import { Loader } from "../loader";
-import { Message } from "../../types";
+import type { Message } from "../../types";
 
 export type SnackProps = Partial<Message> & {
   onRemove?: () => void;

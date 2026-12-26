@@ -1,10 +1,11 @@
 import { Modal, ModalContent, ModalFooter } from "pentatrion-design/modal";
 import { useState } from "react";
-import { Field, FieldProps } from "pentatrion-design/fields/field";
+import type { FieldProps } from "pentatrion-design/fields/field";
+import { Field } from "pentatrion-design/fields/field";
 import { NamedColorGrid } from "./NamedColorGrid";
 import { Button } from "pentatrion-design/button";
 import { ColorPreview } from "./ColorPreview";
-import { Color, BrandPalette, RawColor } from "./config";
+import type { Color, BrandPalette, RawColor } from "./config";
 import { Tabs } from "pentatrion-design/tabs";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 import { inputConfig } from "pentatrion-design/fields/text";

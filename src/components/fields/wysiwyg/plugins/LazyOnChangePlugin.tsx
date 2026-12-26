@@ -1,7 +1,7 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { useEffect, useRef } from "react";
 import debounce from "lodash.debounce";
-import { WysiwygValue } from "../types";
+import type { WysiwygValue } from "../types";
 
 interface Props {
   wait: number;

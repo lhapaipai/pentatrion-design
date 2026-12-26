@@ -1,4 +1,4 @@
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { Snack } from "./Snack";
 const meta = {
   title: "Components/Snack",

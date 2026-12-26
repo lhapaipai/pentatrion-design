@@ -1,4 +1,5 @@
-import { ComponentProps, useCallback, useContext } from "react";
+import type { ComponentProps } from "react";
+import { useCallback, useContext } from "react";
 import { ResizableContext } from "./context";
 import clsx from "clsx";
 

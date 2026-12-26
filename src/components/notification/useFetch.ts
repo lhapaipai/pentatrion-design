@@ -1,5 +1,6 @@
 import { useCallback } from "react";
-import { CustomFetchOptions, fetchAPI } from "../../lib";
+import type { CustomFetchOptions } from "../../lib";
+import { fetchAPI } from "../../lib";
 import { useContextNotifications } from "./useContextNotifications";
 
 export const useFetch = () => {

@@ -1,4 +1,5 @@
-import { Fragment, InputEvent, KeyboardEvent, useEffect, useMemo, useRef } from "react";
+import type { InputEvent, KeyboardEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef } from "react";
 import { Input } from "../text/Input";
 import clsx from "clsx";
 

@@ -1,5 +1,7 @@
-import { RefObject, useCallback, useMemo, useRef, useState } from "react";
+import type { RefObject } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { UseDropdownMenuOptions } from "./interface";
+import type { UseFloatingReturn, UseInteractionsReturn } from "@floating-ui/react";
 import {
   autoUpdate,
   flip,
@@ -8,14 +10,12 @@ import {
   useClick,
   useDismiss,
   useFloating,
-  UseFloatingReturn,
   useInteractions,
-  UseInteractionsReturn,
   useListNavigation,
   useRole,
   useTypeahead,
 } from "@floating-ui/react";
-import { ThemeBaseColor } from "../../types";
+import type { ThemeBaseColor } from "../../types";
 
 const arrowWidth = 12;
 

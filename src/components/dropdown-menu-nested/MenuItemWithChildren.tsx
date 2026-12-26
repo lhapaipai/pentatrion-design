@@ -22,7 +22,8 @@ import {
   useRole,
   useTypeahead,
 } from "@floating-ui/react";
-import { FocusEvent, RefObject, useContext, useEffect, useRef, useState } from "react";
+import type { FocusEvent, RefObject } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { MenuContext } from "./MenuContext";
 import clsx from "clsx";
 import { Button, type ButtonProps } from "../button/Button";

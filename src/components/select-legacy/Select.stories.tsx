@@ -1,14 +1,15 @@
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 
 import { useState } from "react";
 
 import { action } from "storybook/actions";
 
-import { SelectValue, SelectLegacy } from "./Select";
+import type { SelectValue } from "./Select";
+import { SelectLegacy } from "./Select";
+import type { StarOption } from "./_fixtures";
 import {
   SelectOptionComponent,
   SelectSelectionComponent,
-  StarOption,
   departments,
   options,
   townsByDepartment,

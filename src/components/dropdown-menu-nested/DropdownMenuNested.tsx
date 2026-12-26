@@ -1,7 +1,8 @@
-import { RefObject } from "react";
+import type { RefObject } from "react";
 import { MenuItemWithChildren } from "./MenuItemWithChildren";
 import { FloatingTree } from "@floating-ui/react";
-import { Button, type ButtonProps } from "../button/Button";
+import type { Button } from "../button/Button";
+import { type ButtonProps } from "../button/Button";
 
 export interface Props extends ButtonProps {
   label: string;

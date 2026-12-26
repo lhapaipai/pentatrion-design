@@ -1,6 +1,7 @@
 import { useDropdownMenuContext } from "./useDropdownMenuContext";
 import { useMergeRefs } from "@floating-ui/react";
-import { Button, ButtonProps } from "../button";
+import type { ButtonProps } from "../button";
+import { Button } from "../button";
 
 export function DropdownMenuTrigger({
   variant = "text",

@@ -1,4 +1,5 @@
-import { HTMLProps, RefObject, cloneElement, isValidElement } from "react";
+import type { HTMLProps, RefObject } from "react";
+import { cloneElement, isValidElement } from "react";
 import { useTooltipContext } from "./useTooltipContext";
 import { useMergeRefs } from "@floating-ui/react";
 

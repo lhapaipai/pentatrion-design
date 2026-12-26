@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Chromaticity } from "./config";
+import type { Chromaticity } from "./config";
 import { colorButtonStyle } from "./NamedColorGrid";
 import { useTranslate } from "../i18n";
 import {

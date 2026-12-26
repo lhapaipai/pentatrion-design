@@ -1,22 +1,20 @@
-import {
+import type {
   ChangeEvent,
   KeyboardEvent,
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
   ReactNode,
   ComponentProps,
   CSSProperties,
   RefObject,
 } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { OptionLike, Option } from "../select-legacy";
-import { AutocompleteOption, AutocompleteOptionProps } from "./AutocompleteOption";
+import type { AutocompleteOptionProps } from "./AutocompleteOption";
+import { AutocompleteOption } from "./AutocompleteOption";
+import type { Placement } from "@floating-ui/react";
 import {
   FloatingFocusManager,
   FloatingList,
   FloatingPortal,
-  Placement,
   autoUpdate,
   flip,
   offset,
@@ -36,7 +34,7 @@ import { Dialog } from "../dialog";
 import { useTranslate } from "../i18n";
 import { Loader } from "../loader";
 import { inputConfig, sizeVariant } from "../fields/text/Input";
-import { ThemeColor } from "../../types";
+import type { ThemeColor } from "../../types";
 
 export interface AutocompleteProps<O extends OptionLike = Option> extends ComponentProps<"input"> {
   icon?: boolean | ReactNode;

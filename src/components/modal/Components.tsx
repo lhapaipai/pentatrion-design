@@ -1,4 +1,4 @@
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { useModalContext } from "./useModalContext";
 import clsx from "clsx";
 import { Button } from "../button/Button";

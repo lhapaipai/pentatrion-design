@@ -1,8 +1,6 @@
+import type { ComponentPropsWithRef, ReactElement, RefObject } from "react";
 import {
   Children,
-  ComponentPropsWithRef,
-  ReactElement,
-  RefObject,
   cloneElement,
   isValidElement,
   useEffect,
@@ -26,7 +24,7 @@ import {
   useTypeahead,
 } from "@floating-ui/react";
 
-import { ContextMenuItemProps } from "./ContextMenuItem";
+import type { ContextMenuItemProps } from "./ContextMenuItem";
 import { Dialog } from "../dialog/Dialog";
 import { useRefDebounce } from "../../hooks";
 

@@ -1,10 +1,11 @@
-import { HTMLProps, MouseEvent, RefObject } from "react";
+import type { HTMLProps, MouseEvent, RefObject } from "react";
 import { Tooltip } from "./Tooltip";
 import { SimpleTooltip } from "./SimpleTooltip";
-import { ReactRenderer } from "@storybook/react-vite";
-import { Button, ButtonProps } from "../button";
+import type { ReactRenderer } from "@storybook/react-vite";
+import type { ButtonProps } from "../button";
+import { Button } from "../button";
 import { useDoubleCheck } from "../../hooks";
-import { PartialStoryFn } from "storybook/internal/types";
+import type { PartialStoryFn } from "storybook/internal/types";
 import { TooltipTrigger } from "./TooltipTrigger";
 import { TooltipContent } from "./TooltipContent";
 

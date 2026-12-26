@@ -1,4 +1,5 @@
-import { Activity, ReactNode, useId } from "react";
+import type { ReactNode } from "react";
+import { Activity, useId } from "react";
 import clsx from "clsx";
 
 /* TODO: fix stickyTabs with overflow: hidden */

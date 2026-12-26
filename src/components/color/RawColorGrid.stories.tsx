@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta } from "@storybook/react-vite";
 import { RawColorGrid } from "./RawColorGrid";
-import { RawColor } from "./config";
+import type { RawColor } from "./config";
 
 const meta = {
   title: "Components/Color/RawColorGrid",

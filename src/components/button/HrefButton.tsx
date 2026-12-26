@@ -1,7 +1,9 @@
-import { ComponentProps, RefObject, useImperativeHandle, useRef } from "react";
+import type { ComponentProps, RefObject } from "react";
+import { useImperativeHandle, useRef } from "react";
 import clsx from "clsx";
 import { useRipple } from "../../hooks/useRipple";
-import { ButtonProps, buttonVariants } from "./Button";
+import type { ButtonProps } from "./Button";
+import { buttonVariants } from "./Button";
 
 export type HrefButtonProps = ComponentProps<"a"> &
   Pick<

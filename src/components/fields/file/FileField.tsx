@@ -5,7 +5,7 @@ import { Button } from "../../button/Button";
 import { useTranslate } from "../../i18n";
 
 import { UploaderMock } from "./UploaderMock";
-import { Media } from "./types";
+import type { Media } from "./types";
 
 type Props = Omit<FieldProps, "children" | "group"> & {
   name: FieldName<Media | null | undefined>;

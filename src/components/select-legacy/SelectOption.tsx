@@ -1,7 +1,7 @@
 import { useListItem } from "@floating-ui/react";
 import { useSelect } from ".";
 import clsx from "clsx";
-import { Option } from "./interface";
+import type { Option } from "./interface";
 
 type Props<O extends Option> = O;
 

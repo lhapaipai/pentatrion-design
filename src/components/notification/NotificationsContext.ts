@@ -1,6 +1,7 @@
-import { Dispatch, SetStateAction, createContext } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import { createContext } from "react";
 import { parseError } from "../../lib";
-import { Message, MessageOptions } from "../../types";
+import type { Message, MessageOptions } from "../../types";
 
 export function createNotificationsManager(setNotifications: Dispatch<SetStateAction<Message[]>>) {
   let idx = 1;

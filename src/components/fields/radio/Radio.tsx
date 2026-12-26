@@ -1,7 +1,8 @@
-import { ComponentPropsWithRef, ReactNode, RefObject } from "react";
+import type { ComponentPropsWithRef, ReactNode, RefObject } from "react";
 import { type ThemeColor } from "../../../types";
 import clsx from "clsx";
-import { ButtonProps, buttonVariants } from "../../button";
+import type { ButtonProps } from "../../button";
+import { buttonVariants } from "../../button";
 
 export interface RadioProps extends ComponentPropsWithRef<"input"> {
   color?: ThemeColor;

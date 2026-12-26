@@ -1,4 +1,5 @@
-import { HTMLProps, useState } from "react";
+import type { HTMLProps } from "react";
+import { useState } from "react";
 
 /**
  * Taken from epic-stack

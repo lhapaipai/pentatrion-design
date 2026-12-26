@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { colorByGroups } from "../../lib/color";
-import { RawColor } from "./config";
+import type { RawColor } from "./config";
 
 interface Props {
   value: RawColor | null;

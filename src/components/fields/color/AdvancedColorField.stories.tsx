@@ -1,18 +1,19 @@
 import { action } from "storybook/actions";
 import { z } from "zod/v4-mini";
+import type { FieldName } from "@conform-to/react/future";
 import {
   useForm,
   FormProvider,
   isDirty,
   useFormData,
   getFieldValue,
-  FieldName,
 } from "@conform-to/react/future";
 import { configureCoercion } from "@conform-to/zod/v4/future";
 import { AdvancedColorField } from "./AdvancedColorField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
-import { BrandPalette, Color, colorSchema, RawColor } from "../../color";
+import type { Meta } from "@storybook/react-vite";
+import type { BrandPalette, Color, RawColor } from "../../color";
+import { colorSchema } from "../../color";
 
 const meta = {
   title: "Components/fields/Color",

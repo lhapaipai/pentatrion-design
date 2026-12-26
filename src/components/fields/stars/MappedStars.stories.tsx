@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { MappedStarOption, MappedStars } from "./MappedStars";
+import type { MappedStarOption } from "./MappedStars";
+import { MappedStars } from "./MappedStars";
 import { useState } from "react";
 
 const meta = {

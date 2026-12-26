@@ -1,5 +1,5 @@
-import { Placement } from "@floating-ui/react-dom";
-import { Meta } from "@storybook/react-vite";
+import type { Placement } from "@floating-ui/react-dom";
+import type { Meta } from "@storybook/react-vite";
 import { Button } from "../button";
 import { DropdownMenu } from "./DropdownMenu";
 import { DropdownMenuItem } from "./DropdownMenuItem";

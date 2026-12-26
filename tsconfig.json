@@ -24,6 +24,7 @@
 
     "useDefineForClassFields": true,
     "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
 
     /* Linting */
     "noUnusedLocals": true,

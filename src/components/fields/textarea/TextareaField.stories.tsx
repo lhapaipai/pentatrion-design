@@ -9,7 +9,7 @@ import {
 } from "@conform-to/react/future";
 import { TextareaField } from "./TextareaField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 
 const meta = {
   title: "Components/fields/Textarea",

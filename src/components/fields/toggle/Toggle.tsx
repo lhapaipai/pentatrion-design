@@ -1,4 +1,4 @@
-import { ComponentPropsWithRef, RefObject } from "react";
+import type { ComponentPropsWithRef, RefObject } from "react";
 import { type ThemeColor } from "../../../types";
 import clsx from "clsx";
 

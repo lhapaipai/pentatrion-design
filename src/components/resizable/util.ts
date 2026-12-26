@@ -1,4 +1,5 @@
-import { RefObject, useEffect, useMemo, useReducer } from "react";
+import type { RefObject } from "react";
+import { useEffect, useMemo, useReducer } from "react";
 
 function computeSize(element: HTMLElement | null) {
   if (element === null) return { width: 0, height: 0 };

@@ -1,4 +1,5 @@
-import { Ref, useMemo, RefObject } from "react";
+import type { Ref, RefObject } from "react";
+import { useMemo } from "react";
 
 type RefCallback<T> = (instance: T | null) => void;
 

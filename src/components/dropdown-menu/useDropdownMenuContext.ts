@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { UseDropdownMenuReturn } from "./useDropdownMenu";
+import type { UseDropdownMenuReturn } from "./useDropdownMenu";
 
 export const DropdownMenuContext = createContext<UseDropdownMenuReturn | null>(null);
 

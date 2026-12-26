@@ -1,6 +1,7 @@
-import { FieldName } from "@conform-to/react/future";
-import { Field, FieldProps } from "../field/Field";
-import { SelectHandle, SelectOption } from "./types";
+import type { FieldName } from "@conform-to/react/future";
+import type { FieldProps } from "../field/Field";
+import { Field } from "../field/Field";
+import type { SelectHandle, SelectOption } from "./types";
 import { useField, useControl } from "@conform-to/react/future";
 import { Select } from "./Select";
 import { useRef } from "react";

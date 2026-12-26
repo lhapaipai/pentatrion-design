@@ -1,19 +1,10 @@
-import {
-  ChangeEvent,
-  ComponentProps,
-  ReactNode,
-  RefObject,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import type { ChangeEvent, ComponentProps, ReactNode, RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Placement } from "@floating-ui/react";
 import {
   FloatingFocusManager,
   FloatingList,
   FloatingPortal,
-  Placement,
   autoUpdate,
   flip,
   offset,
@@ -27,7 +18,8 @@ import {
   useRole,
   useTypeahead,
 } from "@floating-ui/react";
-import { SelectSelection, SelectSelectionProps } from "./SelectSelection";
+import type { SelectSelectionProps } from "./SelectSelection";
+import { SelectSelection } from "./SelectSelection";
 import { SelectContext } from "./useSelectContext";
 
 import type { Option } from "./interface";
@@ -36,7 +28,7 @@ import { Input, sizeVariant } from "../fields/text/Input";
 import { Button } from "../button/Button";
 import { Dialog } from "../dialog/Dialog";
 import { useTranslate } from "../i18n";
-import { ThemeColor } from "../../types";
+import type { ThemeColor } from "../../types";
 
 // readonly string[] -> nécessaire uniquement pour @conform-to/react
 // voir getSelectProps()

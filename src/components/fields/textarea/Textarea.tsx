@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ComponentProps, ReactNode, RefObject } from "react";
+import type { ComponentProps, ReactNode, RefObject } from "react";
 import type { ThemeColor } from "../../../types";
 
 export interface TextareaProps extends Omit<ComponentProps<"textarea">, "prefix"> {

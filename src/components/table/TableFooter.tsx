@@ -1,4 +1,4 @@
-import { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 interface Props extends ComponentProps<"tfoot"> {
   children: ReactNode;

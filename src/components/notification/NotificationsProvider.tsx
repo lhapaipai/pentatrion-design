@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   NotificationsContext,
@@ -6,7 +7,7 @@ import {
   type NotificationsManager,
 } from "./NotificationsContext";
 import { Snack } from "../snack/Snack";
-import { Message } from "../../types";
+import type { Message } from "../../types";
 
 interface Props {
   children: ReactNode;

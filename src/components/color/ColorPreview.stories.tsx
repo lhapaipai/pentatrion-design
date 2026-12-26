@@ -1,6 +1,6 @@
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { ColorPreview } from "./ColorPreview";
-import { BrandPalette } from "./config";
+import type { BrandPalette } from "./config";
 
 const meta = {
   title: "Components/Color/ColorPreview",

@@ -1,19 +1,20 @@
 import { action } from "storybook/actions";
 import { z } from "zod/v4-mini";
 
+import type { FieldName } from "@conform-to/react/future";
 import {
   useForm,
   FormProvider,
   isDirty,
   useFormData,
   getFieldValue,
-  FieldName,
 } from "@conform-to/react/future";
 import { configureCoercion } from "@conform-to/zod/v4/future";
 import { FileField } from "./FileField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
-import { Media, mediaSchema, parseMediaValue, serializeMediaValue } from "./types";
+import type { Meta } from "@storybook/react-vite";
+import type { Media } from "./types";
+import { mediaSchema, parseMediaValue, serializeMediaValue } from "./types";
 
 const meta = {
   title: "Components/fields/File",

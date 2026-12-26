@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import { Color, BrandPalette, NamedColor, colorNames } from "./config";
+import type { Color, BrandPalette, NamedColor } from "./config";
+import { colorNames } from "./config";
 import {
   applyColorVariant,
   defaultBrandPalette,

@@ -1,9 +1,10 @@
-import { Ref, useImperativeHandle, useRef, useState } from "react";
-import { SelectChangeEvent, SelectHandle, SelectOption } from "./types";
+import type { Ref } from "react";
+import { useImperativeHandle, useRef, useState } from "react";
+import type { SelectChangeEvent, SelectHandle, SelectOption } from "./types";
+import type { Placement } from "@floating-ui/react";
 import {
   autoUpdate,
   offset,
-  Placement,
   useFloating,
   size as floatingUiSize,
   flip,
@@ -16,7 +17,7 @@ import {
   FloatingPortal,
   FloatingFocusManager,
 } from "@floating-ui/react";
-import { ThemeColor } from "../../../types";
+import type { ThemeColor } from "../../../types";
 import clsx from "clsx";
 import { sizeVariant } from "../text/Input";
 import { Dialog } from "../../dialog";

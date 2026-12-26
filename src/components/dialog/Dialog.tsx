@@ -1,6 +1,6 @@
-import { Placement } from "@floating-ui/react";
+import type { Placement } from "@floating-ui/react";
 import clsx from "clsx";
-import { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import type { ThemeBaseColor } from "../../types";
 import { cva } from "class-variance-authority";
 

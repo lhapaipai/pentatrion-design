@@ -9,7 +9,7 @@ import {
 } from "@conform-to/react/future";
 import { TotpField } from "./TotpField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { coerceFormValue } from "@conform-to/zod/v4/future";
 
 const meta = {

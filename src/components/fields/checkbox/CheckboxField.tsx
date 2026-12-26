@@ -1,5 +1,7 @@
-import { FieldName, useField } from "@conform-to/react/future";
-import { Field, FieldProps } from "../field/Field";
+import type { FieldName } from "@conform-to/react/future";
+import { useField } from "@conform-to/react/future";
+import type { FieldProps } from "../field/Field";
+import { Field } from "../field/Field";
 import { Checkbox } from "./Checkbox";
 
 interface Props extends Omit<FieldProps, "children" | "group"> {

@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { TooltipOptions } from "./interface";
+import type { ReactNode } from "react";
+import type { TooltipOptions } from "./interface";
 import { useTooltip } from "./useTooltip";
 import { TooltipContext } from "./useTooltipContext";
 

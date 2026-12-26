@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { ThemeColor } from "../../types";
+import type { ReactNode } from "react";
+import type { ThemeColor } from "../../types";
 import clsx from "clsx";
 import { useTranslate } from "../i18n";
 import { Tooltip } from "../tooltip/Tooltip";

@@ -10,7 +10,7 @@ import {
 import { configureCoercion } from "@conform-to/zod/v4/future";
 import { ChromaticityField } from "./ChromaticityField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { chromaticitySchema } from "../../color";
 
 const meta = {

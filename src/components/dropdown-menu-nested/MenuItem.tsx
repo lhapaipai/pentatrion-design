@@ -1,5 +1,6 @@
 import { useFloatingTree, useListItem, useMergeRefs } from "@floating-ui/react";
-import { ButtonHTMLAttributes, FocusEvent, MouseEvent, RefObject, useContext } from "react";
+import type { ButtonHTMLAttributes, FocusEvent, MouseEvent, RefObject } from "react";
+import { useContext } from "react";
 import { MenuContext } from "./MenuContext";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

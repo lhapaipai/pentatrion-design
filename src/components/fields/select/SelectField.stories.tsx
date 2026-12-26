@@ -1,6 +1,6 @@
 import { action } from "storybook/actions";
 import { z } from "zod/v4-mini";
-import { SelectOption } from "./types";
+import type { SelectOption } from "./types";
 import {
   useForm,
   FormProvider,
@@ -10,7 +10,7 @@ import {
 } from "@conform-to/react/future";
 import { SelectField } from "./SelectField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 
 const meta = {
   title: "Components/fields/Select",

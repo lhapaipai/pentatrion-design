@@ -1,6 +1,8 @@
 import clsx from "clsx";
-import { KeyboardEvent, PointerEvent, useRef } from "react";
-import { Chromaticity, maxChroma } from "./config";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { useRef } from "react";
+import type { Chromaticity } from "./config";
+import { maxChroma } from "./config";
 import { useTranslate } from "../i18n";
 import { chromaticityPreviewLightness, getChromaticityValue } from "../../lib/palette";
 

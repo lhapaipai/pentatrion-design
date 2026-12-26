@@ -1,5 +1,6 @@
-import { CSSProperties, ComponentPropsWithoutRef, ReactNode, useId } from "react";
-import { ThemeColor } from "../../types";
+import type { CSSProperties, ComponentPropsWithoutRef, ReactNode } from "react";
+import { useId } from "react";
+import type { ThemeColor } from "../../types";
 import clsx from "clsx";
 
 interface Props extends ComponentPropsWithoutRef<"div"> {

@@ -9,8 +9,8 @@ import {
 } from "@conform-to/react/future";
 import { HexColorField } from "./HexColorField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
-import { Color } from "../../color";
+import type { Meta } from "@storybook/react-vite";
+import type { Color } from "../../color";
 
 const meta = {
   title: "Components/fields/Color",

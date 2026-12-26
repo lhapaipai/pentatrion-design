@@ -1,9 +1,10 @@
-import { ComponentProps, RefObject, useImperativeHandle, useRef } from "react";
+import type { ComponentProps, RefObject } from "react";
+import { useImperativeHandle, useRef } from "react";
 import clsx from "clsx";
 import { useRipple } from "pentatrion-design/hooks";
-import { Color, BrandPalette } from "./config";
+import type { Color, BrandPalette } from "./config";
 import { defaultBrandPalette, getColorValue } from "../../lib/palette";
-import { ThemeColor } from "../../types";
+import type { ThemeColor } from "../../types";
 import { useTranslate } from "../i18n";
 
 export interface ColorPreviewProps extends Omit<ComponentProps<"button">, "color" | "value"> {

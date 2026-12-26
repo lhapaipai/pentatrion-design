@@ -1,6 +1,8 @@
-import { FieldName, useField } from "@conform-to/react/future";
-import { Field, FieldProps } from "../field/Field";
-import { SelectOption } from "../select/types";
+import type { FieldName } from "@conform-to/react/future";
+import { useField } from "@conform-to/react/future";
+import type { FieldProps } from "../field/Field";
+import { Field } from "../field/Field";
+import type { SelectOption } from "../select/types";
 import { Checkbox } from "./Checkbox";
 import clsx from "clsx";
 

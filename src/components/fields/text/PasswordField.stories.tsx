@@ -11,7 +11,7 @@ import {
 import { coerceFormValue } from "@conform-to/zod/v4/future";
 import { PasswordField } from "./PasswordField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 
 const meta = {
   title: "Components/fields/Text",

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { Autocomplete, AutocompleteProps } from "./Autocomplete";
-import { Option, OptionLike } from "../select-legacy";
+import type { AutocompleteProps } from "./Autocomplete";
+import { Autocomplete } from "./Autocomplete";
+import type { Option, OptionLike } from "../select-legacy";
 import { useIsomorphicLayoutEffect } from "../../hooks";
 import { getOptionLabel } from "./util";
 

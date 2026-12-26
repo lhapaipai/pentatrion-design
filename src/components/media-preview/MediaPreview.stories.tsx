@@ -2,7 +2,7 @@ import type { Meta } from "@storybook/react-vite";
 
 import { MediaPreview } from "./MediaPreview";
 import { Button } from "../button";
-import { Media } from "../fields/file";
+import type { Media } from "../fields/file";
 
 const meta = {
   title: "Components/MediaPreview",

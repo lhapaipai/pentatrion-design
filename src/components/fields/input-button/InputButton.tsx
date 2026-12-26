@@ -1,13 +1,13 @@
 import clsx from "clsx";
-import {
+import type {
   ComponentPropsWithRef,
   FocusEventHandler,
   KeyboardEventHandler,
   MouseEventHandler,
   ReactNode,
-  useId,
 } from "react";
-import { ThemeColor } from "../../../types";
+import { useId } from "react";
+import type { ThemeColor } from "../../../types";
 import { inputConfig, sizeVariant } from "../text/Input";
 import { Button } from "../../button";
 import { useFieldLabelId } from "../field/FieldLabelContext";

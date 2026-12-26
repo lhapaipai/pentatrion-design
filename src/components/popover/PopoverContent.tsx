@@ -1,4 +1,4 @@
-import { ComponentProps, RefObject } from "react";
+import type { ComponentProps, RefObject } from "react";
 import { usePopoverContext } from ".";
 import { FloatingFocusManager, FloatingPortal, useMergeRefs } from "@floating-ui/react";
 import clsx from "clsx";

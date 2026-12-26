@@ -1,4 +1,4 @@
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { useAccordion } from "./useAccordion";
 import clsx from "clsx";
 

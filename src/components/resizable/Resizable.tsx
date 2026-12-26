@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import { ComponentProps, useEffect, useMemo, useRef, useState } from "react";
+import type { ComponentProps } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ResizableContext } from "./context";
 
 interface Props extends ComponentProps<"div"> {

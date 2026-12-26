@@ -1,4 +1,4 @@
-import { Placement, Side, UseFloatingReturn } from "@floating-ui/react";
+import type { Placement, Side, UseFloatingReturn } from "@floating-ui/react";
 
 function getSide(placement: Placement): Side {
   return placement.split("-")[0] as Side;

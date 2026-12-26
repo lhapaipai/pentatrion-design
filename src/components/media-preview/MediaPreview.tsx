@@ -1,8 +1,9 @@
-import { CSSProperties, ReactNode, useMemo } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { useMemo } from "react";
 import clsx from "clsx";
 import { isMediaImage } from "./util";
 import { FileIcon } from "./FileIcon";
-import { Media } from "../fields/file";
+import type { Media } from "../fields/file";
 
 interface Props {
   media: Media | null;

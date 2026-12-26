@@ -1,4 +1,4 @@
-import { SerializedEditorState } from "lexical";
+import type { SerializedEditorState } from "lexical";
 
 export const editorStateRichText = {
   root: {

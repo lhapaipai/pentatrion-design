@@ -1,4 +1,5 @@
-import { createEditor, SerializedEditorState } from "lexical";
+import type { SerializedEditorState } from "lexical";
+import { createEditor } from "lexical";
 import { editorConfig } from "./editor";
 
 export function isPlausibleLexicalState(state: unknown): state is SerializedEditorState {

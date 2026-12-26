@@ -3,7 +3,8 @@ import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import clsx from "clsx";
 import type { LexicalEditor, SerializedEditorState } from "lexical";
 import { $getRoot } from "lexical";
-import { InitialConfigType, LexicalComposer } from "@lexical/react/LexicalComposer";
+import type { InitialConfigType } from "@lexical/react/LexicalComposer";
+import { LexicalComposer } from "@lexical/react/LexicalComposer";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
@@ -23,7 +24,7 @@ import { $loadFromHtml } from "./config/html";
 import type { ToolbarVariantProps } from "./style";
 import { contentEditableStyles } from "./style";
 import { ToolbarContext } from "./ToolbarContext";
-import { WysiwygValue } from "./types";
+import type { WysiwygValue } from "./types";
 
 interface Props {
   id?: string;

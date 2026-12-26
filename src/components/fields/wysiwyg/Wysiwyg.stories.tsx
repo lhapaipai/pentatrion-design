@@ -5,7 +5,7 @@ import { Wysiwyg } from "./Wysiwyg";
 import { useRef, useState } from "react";
 import { Button } from "../../button";
 import { action } from "storybook/actions";
-import { WysiwygValue } from "./types";
+import type { WysiwygValue } from "./types";
 import { editorStateRichText } from "./_fixtures";
 import { Textarea } from "../textarea";
 

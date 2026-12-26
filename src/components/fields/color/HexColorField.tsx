@@ -1,6 +1,7 @@
 import { useField, useControl, type FieldName } from "@conform-to/react/future";
 import { type FieldProps } from "../field/Field";
-import { ColorPicker, RawColor, type Color } from "../../color";
+import type { RawColor } from "../../color";
+import { ColorPicker, type Color } from "../../color";
 
 interface Props extends Omit<FieldProps, "children" | "group"> {
   name: FieldName<string | null | undefined>;

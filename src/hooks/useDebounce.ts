@@ -1,12 +1,5 @@
-import {
-  Dispatch,
-  MutableRefObject,
-  SetStateAction,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { Dispatch, MutableRefObject, SetStateAction } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export function useDebounce<T>(value: T, delay?: number): [T, Dispatch<SetStateAction<T>>] {
   const [debouncedValue, setImmediateValue] = useState(value);

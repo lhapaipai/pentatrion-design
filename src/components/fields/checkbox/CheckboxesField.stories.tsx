@@ -1,6 +1,6 @@
 import { action } from "storybook/actions";
 import { z } from "zod/v4-mini";
-import { SelectOption } from "../select/types";
+import type { SelectOption } from "../select/types";
 import {
   useForm,
   FormProvider,
@@ -10,7 +10,7 @@ import {
 } from "@conform-to/react/future";
 import { CheckboxesField } from "./CheckboxesField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { coerceFormValue } from "@conform-to/zod/v4/future";
 
 const meta = {

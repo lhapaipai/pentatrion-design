@@ -1,23 +1,19 @@
 import { action } from "storybook/actions";
 import { z } from "zod/v4-mini";
+import type { FieldName } from "@conform-to/react/future";
 import {
   useForm,
   FormProvider,
   isDirty,
   useFormData,
   getFieldValue,
-  FieldName,
 } from "@conform-to/react/future";
 import { WysiwygField } from "./WysiwygField";
 import { Button } from "../../button";
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import { configureCoercion } from "@conform-to/zod/v4/future";
-import {
-  parseStringifiedWysiwygValue,
-  serializeWysiwygValue,
-  wysiwygSchema,
-  WysiwygValue,
-} from "./types";
+import type { WysiwygValue } from "./types";
+import { parseStringifiedWysiwygValue, serializeWysiwygValue, wysiwygSchema } from "./types";
 import { editorStateRichText } from "./_fixtures";
 
 const meta = {

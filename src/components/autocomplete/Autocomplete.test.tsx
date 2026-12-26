@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 
 import { describe, expect, it } from "vitest";
 import { SimpleAutocomplete } from "./SimpleAutocomplete";
-import { Option } from "../select-legacy";
+import type { Option } from "../select-legacy";
 
 const options: Option[] = [
   { value: "agde", label: "Agde" },

@@ -1,6 +1,7 @@
-import { Meta } from "@storybook/react-vite";
+import type { Meta } from "@storybook/react-vite";
 import Fuse from "fuse.js/basic";
-import { ChangeEvent, ReactNode, useState } from "react";
+import type { ChangeEvent, ReactNode } from "react";
+import { useState } from "react";
 import { Toggle } from "../fields/toggle/Toggle";
 import { Highlight } from "./Highlight";
 import { Field } from "../fields/field/Field";

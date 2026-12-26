@@ -1,7 +1,7 @@
-import { ReactNode, RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import { DropdownMenuContext } from "./useDropdownMenuContext";
 import { useDropdownMenu } from "./useDropdownMenu";
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import {
   FloatingFocusManager,
   FloatingList,
@@ -11,7 +11,7 @@ import {
 import clsx from "clsx";
 import { Dialog } from "../dialog";
 import { Slot } from "../slot";
-import { UseDropdownMenuOptions } from "./interface";
+import type { UseDropdownMenuOptions } from "./interface";
 
 type DropdownMenuProps = ComponentProps<"div"> &
   UseDropdownMenuOptions & {

@@ -1,5 +1,7 @@
-import { RefObject, useEffect, useMemo, useRef, useState } from "react";
-import { TooltipOptions } from "./interface";
+import type { RefObject } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { TooltipOptions } from "./interface";
+import type { UseFloatingReturn, UseInteractionsReturn } from "@floating-ui/react";
 import {
   arrow,
   autoUpdate,
@@ -9,14 +11,12 @@ import {
   shift,
   useDismiss,
   useFloating,
-  UseFloatingReturn,
   useFocus,
   useHover,
   useInteractions,
-  UseInteractionsReturn,
   useRole,
 } from "@floating-ui/react";
-import { ThemeBaseColor } from "../../types";
+import type { ThemeBaseColor } from "../../types";
 
 const arrowWidth = 16;
 

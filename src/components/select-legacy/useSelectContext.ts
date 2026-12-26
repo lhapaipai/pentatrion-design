@@ -1,4 +1,4 @@
-import { useInteractions } from "@floating-ui/react";
+import type { useInteractions } from "@floating-ui/react";
 import { createContext, useContext } from "react";
 
 interface SelectContext {
