@@ -37,6 +37,11 @@ interface SelectProps<V extends string | number = string> {
   onChange: (event: SelectChangeEvent<V>) => void;
   placement?: Placement;
   floatingMinWidth?: number;
+  /**
+   * Hides the arrow and, when the selected option has an icon, shows only that icon.
+   * The label stays available to assistive technologies.
+   */
+  iconOnly?: boolean;
   zIndex?: number;
 
   dialogClassName?: string;
@@ -63,6 +68,7 @@ export function Select<V extends string | number = string>({
   value,
   onChange,
   floatingMinWidth = 130,
+  iconOnly = false,
   placement = "bottom",
   onFocus,
   onBlur,
@@ -161,12 +167,14 @@ export function Select<V extends string | number = string>({
   return (
     <>
       <div
+        id={iconOnly ? id : undefined}
         data-color={color}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby ?? (ariaLabel ? undefined : fieldLabelId)}
         aria-disabled={disabled}
         className={clsx(
-          "p8n-input-text box-border flex cursor-pointer rounded-[calc(var(--h-input)/2)] -outline-offset-1",
+          iconOnly ? "inline-flex" : "flex",
+          "p8n-input-text box-border cursor-pointer rounded-[calc(var(--h-input)/2)] -outline-offset-1",
           className,
           sizeVariant[size],
           isOpen && "focus",
@@ -180,24 +188,30 @@ export function Select<V extends string | number = string>({
           {selectedOption ? (
             <>
               {selectedOption.icon && <i className={selectedOption.icon} aria-hidden="true"></i>}
-              {selectedOption.label}
+              {iconOnly && selectedOption.icon ? (
+                <span className="sr-only">{selectedOption.label}</span>
+              ) : (
+                selectedOption.label
+              )}
             </>
           ) : (
             <>{placeholder}</>
           )}
         </span>
-        <Button
-          id={id}
-          color="gray"
-          withRipple={false}
-          icon
-          variant="text"
-          focusable={false}
-          type="button"
-          size="input"
-        >
-          <i className={isOpen ? "fe-angle-up" : "fe-angle-down"} aria-hidden="true"></i>
-        </Button>
+        {!iconOnly && (
+          <Button
+            id={id}
+            color="gray"
+            withRipple={false}
+            icon
+            variant="text"
+            focusable={false}
+            type="button"
+            size="input"
+          >
+            <i className={isOpen ? "fe-angle-up" : "fe-angle-down"} aria-hidden="true"></i>
+          </Button>
+        )}
       </div>
       {isOpen && (
         <FloatingPortal preserveTabOrder={true}>
