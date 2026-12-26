@@ -5,12 +5,10 @@ import type { OptionLike, Option } from "../select-legacy";
 import { getOptionLabel } from "./util";
 import { useStateDebounce, useIsomorphicLayoutEffect } from "../../hooks";
 
-interface Props<O extends OptionLike = Option>
-  // Omit "searchValue" | "onChangeSearchValue" | "options"
-  extends Omit<
-    AutocompleteProps<O>,
-    "searchValue" | "onChangeSearchValue" | "options" | "selectOnFocus"
-  > {
+interface Props<O extends OptionLike = Option> extends Omit<
+  AutocompleteProps<O>,
+  "searchValue" | "onChangeSearchValue" | "options"
+> {
   onChangeSearchValueCallback: (searchValue: string) => Promise<O[]>;
   debounce?: number;
 }

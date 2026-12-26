@@ -185,7 +185,7 @@ export function Select<V extends string | number = string>({
         tabIndex={disabled ? -1 : 0}
         {...getReferenceProps({ onFocus, onBlur })}
       >
-        <span className="flex flex-1 items-center truncate px-2">
+        <span className="ll-selection flex flex-1 items-center truncate px-2">
           {selectedOption ? (
             <>
               {selectedOption.icon && <i className={selectedOption.icon} aria-hidden="true"></i>}
