@@ -1,3 +1,9 @@
+## 1.4.4
+
+### Patch Changes
+
+- typescript typing
+
 ## 1.4.3
 
 ### Patch Changes
