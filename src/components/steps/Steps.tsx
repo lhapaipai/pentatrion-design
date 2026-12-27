@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { CSSProperties, ComponentPropsWithoutRef } from "react";
 import clsx from "clsx";
 
 interface Props extends ComponentPropsWithoutRef<"ul"> {
@@ -39,11 +39,13 @@ export function Steps({
       data-global-line={(!associateLineWithStep).toString()}
       data-direction={direction}
       data-marker={markerType}
-      style={{
-        "--line-style": lineStyle,
-        "--line-space": associateLineWithStep ? "4px" : "0px",
-        // "--step-circle-radius": markerType === "circle" ? "18px" : "9px",
-      }}
+      style={
+        {
+          "--line-style": lineStyle,
+          "--line-space": associateLineWithStep ? "4px" : "0px",
+          // "--step-circle-radius": markerType === "circle" ? "18px" : "9px",
+        } as CSSProperties
+      }
     />
   );
 }

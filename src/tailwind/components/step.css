@@ -14,6 +14,11 @@
 .ll-steps {
   @apply relative;
 
+  /* flex: otherwise the inline marker is aligned on the text baseline, which adds height below it */
+  .marker-container {
+    @apply flex items-center justify-center;
+  }
+
   &[data-marker="circle"] {
     .marker {
       @apply bg-gray-1 shadow-sm;
@@ -67,10 +72,6 @@
       position: relative;
       top: calc(var(--step-circle-radius) + 1px);
       left: var(--line-left);
-    }
-
-    .marker-container {
-      @apply flex items-center justify-center;
     }
   }
 
