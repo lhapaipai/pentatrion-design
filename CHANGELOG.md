@@ -1,3 +1,9 @@
+## 1.4.5
+
+### Patch Changes
+
+- 1e1c864: fix flex height in marker container
+
 ## 1.4.4
 
 ### Patch Changes
